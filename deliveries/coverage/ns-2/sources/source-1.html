@@ -1,0 +1,1062 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CLI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.CLI</a>
+</div>
+
+<h1>Coverage Summary for Class: CLI (it.polimi.ingsw.lb03.CLI)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CLI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/49)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/126)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/534)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.CLI;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.CLI.printers.*;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.controllers.CLIController;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GameState;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import it.polimi.ingsw.lb03.models.MatchInfo;
+&nbsp;import it.polimi.ingsw.lb03.models.Player;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.objective.ObjectiveCard;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCard;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCardFace;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableGoldCardFrontside;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.util.*;
+&nbsp;import java.util.concurrent.atomic.AtomicReference;
+&nbsp;import java.util.function.Predicate;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.CLI.CLIUtil.*;
+&nbsp;
+<b class="nc">&nbsp;public class CLI {</b>
+&nbsp;    public static void main(String[] args) {
+<b class="nc">&nbsp;        Store.setController(new CLIController());</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        printTitle();</b>
+<b class="nc">&nbsp;        CLI cli = new CLI();</b>
+<b class="nc">&nbsp;        Store.setCli(cli);</b>
+<b class="nc">&nbsp;        cli.tasks.add(cli::login);</b>
+&nbsp;
+<b class="nc">&nbsp;        while (cli.running) {</b>
+<b class="nc">&nbsp;            if (!cli.tasks.isEmpty()) {</b>
+<b class="nc">&nbsp;                cli.tasks.pop().run();</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    private boolean running = true;</b>
+<b class="nc">&nbsp;    private final Scanner scanner = new Scanner(System.in);</b>
+<b class="nc">&nbsp;    private CLIScene currentScene = CLIScene.LOGIN;</b>
+&nbsp;    private PlayableCard starterCard;
+<b class="nc">&nbsp;    private ArrayList&lt;PlayableCard&gt; playerHand = new ArrayList&lt;&gt;();</b>
+&nbsp;    private CLIBoard cliBoard;
+<b class="nc">&nbsp;    private ArrayList&lt;PlayableCard&gt; drawableCards = new ArrayList&lt;&gt;();</b>
+&nbsp;    private ObjectiveCard[] objectiveCards;
+&nbsp;    private GameItemsCollection itemsOwned;
+&nbsp;    private MatchInfo[] gameList;
+&nbsp;    private Player[] lobbyPlayers;
+&nbsp;    private int points;
+&nbsp;    private int lobbyMaxPlayers;
+&nbsp;    private PlayableCard lastPlacedCard;
+&nbsp;    private Vector2 lastPlacedCoordinates;
+<b class="nc">&nbsp;    private final Stack&lt;Runnable&gt; tasks = new Stack&lt;&gt;();</b>
+&nbsp;    private String playerUsername;
+<b class="nc">&nbsp;    private boolean isLastRound = false;</b>
+&nbsp;    private ConsoleReaderThread readerThread;
+<b class="nc">&nbsp;    private boolean gameFinished = false;</b>
+<b class="nc">&nbsp;    private HashMap&lt;Vector2, PlayableCard&gt; placedCards = new HashMap&lt;&gt;();</b>
+<b class="nc">&nbsp;    private HashMap&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();</b>
+&nbsp;
+&nbsp;    public void addTask(Runnable task) {
+<b class="nc">&nbsp;        tasks.add(task);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setGameList(MatchInfo[] gameList) {
+<b class="nc">&nbsp;        this.gameList = gameList;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLobbyPlayers(Player[] lobbyPlayers) {
+<b class="nc">&nbsp;        this.lobbyPlayers = lobbyPlayers;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLobbyMaxPlayers(int lobbyMaxPlayers) {
+<b class="nc">&nbsp;        this.lobbyMaxPlayers = lobbyMaxPlayers;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void removePlayerFromLobby(String username) {
+<b class="nc">&nbsp;        lobbyPlayers = Arrays.stream(lobbyPlayers).filter(p -&gt; !p.getName().equals(username)).toArray(Player[]::new);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPoints(int points) {
+<b class="nc">&nbsp;        this.points = points;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public CLIScene getCurrentScene() {
+<b class="nc">&nbsp;        return currentScene;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void stopReading() {
+<b class="nc">&nbsp;        readerThread.stopReading();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void printTitle() {
+<b class="nc">&nbsp;        System.out.println(&quot; ██████╗  ██████╗  ███████╗  ████████╗ ██╗   ██╗          &quot; + RED_COLOR + &quot;███╗  ██╗  ██████╗ &quot; + GREEN_COLOR + &quot;████████╗ ██╗   ██╗ &quot; + CYAN_COLOR + &quot;███████╗   ██████╗  &quot; + PURPLE_COLOR + &quot;██╗      ██╗  ███████╗&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;██╔════╝ ██╔═══██╗ ██╔═══██╗ ██╔═════╝ ╚██╗ ██╔╝    ██╗   &quot; + RED_COLOR + &quot;████╗ ██║ ██╔═══██╗&quot; + GREEN_COLOR + &quot;   ██╔══╝ ██║   ██║ &quot; + CYAN_COLOR + &quot;██╔═══██╗ ██╔═══██╗ &quot; + PURPLE_COLOR + &quot;██║      ██║ ██╔═════╝&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;██║      ██║   ██║ ██║   ██║ █████╗     ╚═██╔═╝    ████╗  &quot; + RED_COLOR + &quot;██╔██╗██║ ████████║&quot; + GREEN_COLOR + &quot;   ██║    ██║   ██║ &quot; + CYAN_COLOR + &quot;███████╔╝ ████████║ &quot; + PURPLE_COLOR + &quot;██║      ██║ ╚██████╗ &quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;██║      ██║   ██║ ██║   ██║ ██╔══╝     ██╔╝██╗     ██╔╝  &quot; + RED_COLOR + &quot;██║╚████║ ██╔═══██║&quot; + GREEN_COLOR + &quot;   ██║    ██║   ██║ &quot; + CYAN_COLOR + &quot;██╔═══██╗ ██╔═══██║ &quot; + PURPLE_COLOR + &quot;██║      ██║  ╚════██╗&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;╚██████╗ ╚██████╔╝ ███████╔╝ ████████╗ ██╔╝ ╚██╗    ╚═╝   &quot; + RED_COLOR + &quot;██║ ║███║ ██║   ██║&quot; + GREEN_COLOR + &quot;   ██║    ╚██████╔╝ &quot; + CYAN_COLOR + &quot;██║   ██║ ██║   ██║ &quot; + PURPLE_COLOR + &quot;███████╗ ██║ ███████╔╝&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot; ╚═════╝  ╚═════╝  ╚══════╝  ╚═══════╝ ╚═╝   ╚═╝          &quot; + RED_COLOR + &quot;╚═╝ ╚═══╝ ╚═╝   ╚═╝&quot; + GREEN_COLOR + &quot;   ╚═╝     ╚═════╝  &quot; + CYAN_COLOR + &quot;╚═╝   ╚═╝ ╚═╝   ╚═╝ &quot; + PURPLE_COLOR + &quot;╚══════╝ ╚═╝ ╚══════╝ &quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Hey, if you play Codex Naturalis you must be a FUN-GI at parties! :)&quot; + RESET_COLOR);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void printYouWon() {
+<b class="nc">&nbsp;        System.out.println(&quot;██╗   ██╗  ██████╗  ██╗   ██╗           ██╗     ██╗  ██████╗  ███╗  ██╗ ██╗&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot; ██║ ██║  ██╔═══██╗ ██║   ██║    ██╗    ██║     ██║ ██╔═══██╗ ████╗ ██║ ██║&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;  ████╔╝  ██║   ██║ ██║   ██║   ████╗   ██║ ██╗ ██║ ██║   ██║ ██╔██╗██║ ██║&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;   ██╔╝   ██║   ██║ ██║   ██║    ██╔╝    ████████╔╝ ██║   ██║ ██║╚████║ ╚═╝&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;   ██║    ╚██████╔╝ ╚██████╔╝    ╚═╝      ██╔═██╔╝  ╚██████╔╝ ██║ ║███║ ██╗&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;   ╚═╝     ╚═════╝   ╚═════╝              ╚═╝ ╚═╝    ╚═════╝  ╚═╝ ╚═══╝ ╚═╝&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String readLine() {
+<b class="nc">&nbsp;        AtomicReference&lt;String&gt; input = new AtomicReference&lt;&gt;(&quot;&quot;);</b>
+<b class="nc">&nbsp;        readerThread = new ConsoleReaderThread(input);</b>
+<b class="nc">&nbsp;        readerThread.start();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            readerThread.join();</b>
+<b class="nc">&nbsp;        } catch (InterruptedException e) {</b>
+<b class="nc">&nbsp;            Logger.log.Warn(&quot;Error reading from console&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return input.get();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private String read(String message, String... allowedValues) {
+&nbsp;        do {
+<b class="nc">&nbsp;            System.out.println(message);</b>
+&nbsp;            String input;
+&nbsp;            do {
+<b class="nc">&nbsp;                input = readLine();</b>
+<b class="nc">&nbsp;                if (input == null) {</b>
+<b class="nc">&nbsp;                    return null;</b>
+&nbsp;                }
+<b class="nc">&nbsp;                input = input.trim().toLowerCase();</b>
+<b class="nc">&nbsp;            } while (input.isEmpty());</b>
+&nbsp;
+<b class="nc">&nbsp;            if (allowedValues.length == 0) {</b>
+<b class="nc">&nbsp;                return input;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            for (String allowedValue : allowedValues) {</b>
+<b class="nc">&nbsp;                if (input.equals(allowedValue)) {</b>
+<b class="nc">&nbsp;                    return input;</b>
+&nbsp;                }
+&nbsp;            }
+<b class="nc">&nbsp;            System.out.println();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;            System.out.println();</b>
+&nbsp;        } while (true);
+&nbsp;    }
+&nbsp;
+&nbsp;    private String read(String message, Predicate&lt;String&gt; validator) {
+&nbsp;        do {
+<b class="nc">&nbsp;            System.out.println(message);</b>
+&nbsp;            String input;
+<b class="nc">&nbsp;            input = readLine();</b>
+<b class="nc">&nbsp;            if (input == null) {</b>
+<b class="nc">&nbsp;                return null;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            input = input.trim().toLowerCase();</b>
+<b class="nc">&nbsp;            if (validator.test(input)) {</b>
+<b class="nc">&nbsp;                return input;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            System.out.println();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;            System.out.println();</b>
+&nbsp;        } while (true);
+&nbsp;    }
+&nbsp;
+&nbsp;    private Integer readInt(String message, int... allowedValues) {
+&nbsp;        do {
+<b class="nc">&nbsp;            System.out.println(message);</b>
+<b class="nc">&nbsp;            System.out.println(&quot;&gt;&gt;&gt; &quot;);</b>
+<b class="nc">&nbsp;            String input = readLine();</b>
+<b class="nc">&nbsp;            if (input == null) {</b>
+<b class="nc">&nbsp;                return null;</b>
+&nbsp;            }
+&nbsp;            try {
+<b class="nc">&nbsp;                int inputInt = Integer.parseInt(input.trim());</b>
+<b class="nc">&nbsp;                if (allowedValues.length == 0) {</b>
+<b class="nc">&nbsp;                    return inputInt;</b>
+&nbsp;                }
+<b class="nc">&nbsp;                for (int allowedValue : allowedValues) {</b>
+<b class="nc">&nbsp;                    if (inputInt == allowedValue) {</b>
+<b class="nc">&nbsp;                        return inputInt;</b>
+&nbsp;                    }
+&nbsp;                }
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;            } catch (NumberFormatException e) {</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+&nbsp;            }
+&nbsp;        } while (true);
+&nbsp;    }
+&nbsp;
+&nbsp;    private Integer readInt(String message, Predicate&lt;Integer&gt; validator) {
+&nbsp;        do {
+<b class="nc">&nbsp;            System.out.println(message);</b>
+<b class="nc">&nbsp;            System.out.println(&quot;&gt;&gt;&gt;&quot;);</b>
+<b class="nc">&nbsp;            String input = readLine();</b>
+<b class="nc">&nbsp;            if (input == null) {</b>
+<b class="nc">&nbsp;                return null;</b>
+&nbsp;            }
+&nbsp;            try {
+<b class="nc">&nbsp;                int inputInt = Integer.parseInt(input.trim());</b>
+<b class="nc">&nbsp;                if (validator.test(inputInt)) {</b>
+<b class="nc">&nbsp;                    return inputInt;</b>
+&nbsp;                }
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;            } catch (NumberFormatException e) {</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                System.out.println(&quot;Invalid input, try again!&quot;);</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+&nbsp;            }
+&nbsp;        } while (true);
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Starting the application, user inputs a name
+&nbsp;     */
+&nbsp;    public void login() {
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Press enter to start&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;&gt;&gt;&gt;&quot;);</b>
+<b class="nc">&nbsp;        scanner.nextLine();</b>
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        playerUsername = read(&quot;Enter your name\n&gt;&gt;&gt;&quot;, (v) -&gt; !v.trim().isEmpty());</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.setUsername(playerUsername);</b>
+<b class="nc">&nbsp;        Store.getController().connectToServerHub();</b>
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Welcome, &quot; + BOLD_COLOR + playerUsername + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        tasks.add(this::showGameListMenu);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The player chooses between creating a game or joining one
+&nbsp;     */
+&nbsp;    public void showGameListMenu() {
+<b class="nc">&nbsp;        System.out.println(&quot;Select an input:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Create\&quot;:\t&quot; + RESET_COLOR + &quot;Create a new game&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Join\&quot;:\t\t&quot; + RESET_COLOR + &quot;Join a specific game&quot;);</b>
+<b class="nc">&nbsp;        String input = read(&quot;&gt;&gt;&gt;&quot;, &quot;create&quot;, &quot;join&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        switch (input) {</b>
+&nbsp;            case &quot;create&quot; -&gt; {
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                Integer maxPlayers = readInt(&quot;Select the number of players: (2/3/4)&quot;, 2, 3, 4);</b>
+&nbsp;
+<b class="nc">&nbsp;                currentScene = CLIScene.LOBBY;</b>
+<b class="nc">&nbsp;                Store.getController().createNewGame(maxPlayers);</b>
+<b class="nc">&nbsp;                currentScene = CLIScene.LOBBY;</b>
+&nbsp;            }
+&nbsp;            case &quot;join&quot; -&gt; {
+<b class="nc">&nbsp;                currentScene = CLIScene.GAME_LIST;</b>
+<b class="nc">&nbsp;                showActiveGames();</b>
+<b class="nc">&nbsp;                System.out.println();</b>
+<b class="nc">&nbsp;                int selectedGameIndex = readInt(&quot;Select the game you want to join:&quot;, (v) -&gt; v &gt;= 1 &amp;&amp; v &lt;= gameList.length);</b>
+&nbsp;
+<b class="nc">&nbsp;                currentScene = CLIScene.LOBBY;</b>
+<b class="nc">&nbsp;                Store.getController().joinGame(gameList[selectedGameIndex - 1]);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * User joined a lobby and now sees updates on how many users are in it
+&nbsp;     */
+&nbsp;    public void showPresence() {
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Waiting for players... (&quot; + lobbyPlayers.length + &quot;/&quot; + lobbyMaxPlayers + &quot;)&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        for (Player p : lobbyPlayers) {</b>
+<b class="nc">&nbsp;            System.out.println(p.getName());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This lobby&#39;s number of players has been fulfilled and now the game starts, giving players their starting goods
+&nbsp;     */
+&nbsp;    public void gameSetup(PlayableCard starterCard, ArrayList&lt;PlayableCard&gt; playerHand,
+&nbsp;                          ArrayList&lt;ObjectiveCard&gt; globalObjectives, ArrayList&lt;ObjectiveCard&gt; choosableObjectives) {
+<b class="nc">&nbsp;        currentScene = CLIScene.GAME;</b>
+<b class="nc">&nbsp;        String input = &quot;&quot;;</b>
+<b class="nc">&nbsp;        Integer index = 0;</b>
+<b class="nc">&nbsp;        Scanner scanner = new Scanner(System.in);</b>
+&nbsp;        PlayableCardFacePrinter printer;
+&nbsp;        ObjectivePrinter objectivePrinter;
+<b class="nc">&nbsp;        this.starterCard = starterCard;</b>
+<b class="nc">&nbsp;        this.playerHand = playerHand;</b>
+<b class="nc">&nbsp;        objectiveCards = new ObjectiveCard[3];</b>
+<b class="nc">&nbsp;        objectiveCards[0] = globalObjectives.getFirst();</b>
+<b class="nc">&nbsp;        objectiveCards[1] = globalObjectives.get(1);</b>
+<b class="nc">&nbsp;        itemsOwned = new GameItemsCollection(0, 0, 0, 0, 0, 0, 0);</b>
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;This is your starter card:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Front:&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableCardFrontsidePrinter(starterCard.getFrontside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Back:&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableCardBacksidePrinter(starterCard.getBackside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        input = read(&quot;Choose a starting face (front/back):&quot;, &quot;front&quot;, &quot;back&quot;);</b>
+<b class="nc">&nbsp;        if (input == null) {</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        if (input.equals(&quot;front&quot;)) {</b>
+<b class="nc">&nbsp;            this.starterCard.setActiveFace(this.starterCard.getFrontside());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            this.starterCard.setActiveFace(this.starterCard.getBackside());</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        cliBoard = new CLIBoard(this.starterCard.getActiveFace());</b>
+<b class="nc">&nbsp;        cliBoard.addCardsPositions(new Vector2(0, 0));</b>
+<b class="nc">&nbsp;        placedCards.put(new Vector2(0, 0), this.starterCard);</b>
+<b class="nc">&nbsp;        lastPlacedCard = this.starterCard;</b>
+<b class="nc">&nbsp;        lastPlacedCoordinates = new Vector2(0, 0);</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.getController().sendPlacedCardMessage(this.starterCard.getActiveFace(), Vector2.zero);</b>
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;These are your global objectives:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(objectiveCards[0]);</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(objectiveCards[1]);</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        input = read(&quot;Press enter to continue:&quot;, (v) -&gt; true);</b>
+<b class="nc">&nbsp;        if (input == null) {</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;These are the secret objectives you can choose:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(choosableObjectives.getFirst());</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(choosableObjectives.get(1));</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        index = readInt(&quot;Choose one of them (1/2):&quot;, 1, 2);</b>
+<b class="nc">&nbsp;        if (index == null) {</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        objectiveCards[2] = choosableObjectives.get(index - 1);</b>
+<b class="nc">&nbsp;        Store.getController().chooseSecretObjective(objectiveCards[2]);</b>
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Waiting for other players to choose&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;name already taken&quot; error message
+&nbsp;     */
+&nbsp;    public void nameAlreadyTaken() {
+<b class="nc">&nbsp;        printError(&quot;Error: Username already taken for this game&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Press enter to continue&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;&gt;&gt;&gt;&quot;);</b>
+<b class="nc">&nbsp;        scanner.nextLine();</b>
+<b class="nc">&nbsp;        Store.getController().closeSocket();</b>
+<b class="nc">&nbsp;        tasks.add(this::login);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;next turn&quot; message
+&nbsp;     *
+&nbsp;     * @param username next turn&#39;s player
+&nbsp;     */
+&nbsp;
+&nbsp;    public void nextTurn(String username) {
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        if (!isLastRound) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;It is now &quot; + username + &quot;&#39;s turn&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            System.out.println(&quot;It is now &quot; + username + &quot;&#39;s last turn&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;last round&quot; message
+&nbsp;     *
+&nbsp;     * @param startedBy player that got to 20 points
+&nbsp;     */
+&nbsp;    public void lastRound(String startedBy) {
+<b class="nc">&nbsp;        isLastRound = true;</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        if (startedBy.equals(playerUsername)) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;You reached 20 points!&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            System.out.println(startedBy + &quot; reached 20 points!&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        System.out.println(&quot;The game will end at the end of this turn rotation&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;game ended&quot; message
+&nbsp;     *
+&nbsp;     * @param scores list of players with their scores, sorted by score
+&nbsp;     */
+&nbsp;    public void gameEnded(List&lt;Map.Entry&lt;String, Integer&gt;&gt; scores) {
+<b class="nc">&nbsp;        gameFinished = true;</b>
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        if (scores.getFirst().getKey().equals(playerUsername)) {</b>
+<b class="nc">&nbsp;            printYouWon();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Game ended&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Here are the scores:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(scores);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        exit();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void exit() {
+<b class="nc">&nbsp;        System.out.println(&quot;Thank you for playing!&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Press enter to return back to the lobby&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;&gt;&gt;&gt;&quot;);</b>
+<b class="nc">&nbsp;        scanner.nextLine();</b>
+<b class="nc">&nbsp;        currentScene = CLIScene.LOGIN;</b>
+<b class="nc">&nbsp;        Store.getController().leaveLobby();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Player turn loop, called everytime it is this player&#39;s turn, and looped until a card is drawn
+&nbsp;     */
+&nbsp;    public void yourTurnLoop() {
+<b class="nc">&nbsp;        String input = &quot;&quot;;</b>
+&nbsp;        String coordinates;
+&nbsp;        Integer selectedCardNumber;
+&nbsp;
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        if (!isLastRound) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;It is now your turn&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            System.out.println(&quot;It is now your&quot; + BOLD_COLOR + &quot;last&quot; + RESET_COLOR + &quot;turn&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        while (Store.getGameState() != GameState.WAITING &amp;&amp; !gameFinished) {</b>
+<b class="nc">&nbsp;            System.out.println();</b>
+<b class="nc">&nbsp;            System.out.println();</b>
+<b class="nc">&nbsp;            input = read(&quot;Select an action or enter \&quot;commands\&quot; to see this game&#39;s commands&quot;, (v) -&gt; true);</b>
+<b class="nc">&nbsp;            if (input == null) {</b>
+&nbsp;                return;
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            switch (input) {</b>
+&nbsp;                case &quot;board&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here is what your board looks like:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printPlayerBoard();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;card&quot;:
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    coordinates = read(&quot;Input the coordinates of the card (x,y):\n&gt;&gt;&gt;&quot;, this::checkCardCoordinates);</b>
+<b class="nc">&nbsp;                    if (coordinates == null) {</b>
+&nbsp;                        return;
+&nbsp;                    }
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here is your selected card and its details:&quot;);</b>
+<b class="nc">&nbsp;                    printSelectedCard(coordinates);</b>
+&nbsp;                    break;
+&nbsp;                case &quot;hand&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here is your hand:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printPlayerHand();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;place&quot;:
+<b class="nc">&nbsp;                    if (Store.getGameState() == GameState.PLACING) {</b>
+&nbsp;                        String selectedCardFace;
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        selectedCardNumber = readInt(&quot;Input the number of the card you want to place (1-3)&quot;, 1, 2, 3);</b>
+<b class="nc">&nbsp;                        if (selectedCardNumber == null) {</b>
+&nbsp;                            return;
+&nbsp;                        }
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        selectedCardFace = read(&quot;Input the face (front/back)\n&gt;&gt;&gt;&quot;, &quot;front&quot;, &quot;back&quot;);</b>
+<b class="nc">&nbsp;                        if (selectedCardFace == null) {</b>
+&nbsp;                            return;
+&nbsp;                        }
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        coordinates = read(&quot;Input the coordinates x,y\n&gt;&gt;&gt;&quot;, this::checkPlacementCoordinates);</b>
+<b class="nc">&nbsp;                        if (coordinates == null) {</b>
+&nbsp;                            return;
+&nbsp;                        }
+<b class="nc">&nbsp;                        placeCard(selectedCardNumber - 1, selectedCardFace.toLowerCase(), coordinates);</b>
+&nbsp;                    } else {
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        System.out.println(&quot;You already placed a card, dumbahh&quot;);</b>
+&nbsp;                    }
+&nbsp;                    break;
+&nbsp;                case &quot;drawable cards&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here are the cards you can draw:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printDrawableCards();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;draw&quot;:
+<b class="nc">&nbsp;                    if (Store.getGameState() == GameState.DRAWING) {</b>
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        selectedCardNumber = readInt(&quot;Input the number of the card you want to draw (1-6)&quot;, 1, 2, 3, 4, 5, 6);</b>
+<b class="nc">&nbsp;                        if (selectedCardNumber == null) {</b>
+&nbsp;                            return;
+&nbsp;                        }
+<b class="nc">&nbsp;                        Store.getController().drawCard(selectedCardNumber - 1);</b>
+<b class="nc">&nbsp;                        playerHand.add(drawableCards.get(selectedCardNumber - 1));</b>
+&nbsp;
+<b class="nc">&nbsp;                        clearConsole();</b>
+<b class="nc">&nbsp;                        Store.setGameState(GameState.WAITING);</b>
+&nbsp;                    } else {
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        System.out.println(&quot;You need to place a card before drawing, dumbahh&quot;);</b>
+&nbsp;                    }
+&nbsp;                    break;
+&nbsp;                case &quot;stats&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here are your stats:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printPlayerStats();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;objectives&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here are your objectives:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printPlayerObjectives();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;leaderboard&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Here is the current game leaderboard:&quot;);</b>
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    printGameLeaderboard();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;commands&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    printCommands();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;rules&quot;:
+<b class="nc">&nbsp;                    clearConsole();</b>
+<b class="nc">&nbsp;                    printRules();</b>
+&nbsp;                    break;
+&nbsp;                case &quot;exit&quot;:
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    String exit = read(&quot;Are you sure you want to exit the game? (Yes/No)\n&gt;&gt;&gt;&quot;, &quot;yes&quot;, &quot;no&quot;);</b>
+<b class="nc">&nbsp;                    if (exit == null) {</b>
+&nbsp;                        return;
+&nbsp;                    }
+<b class="nc">&nbsp;                    if (exit.equals(&quot;yes&quot;)) {</b>
+<b class="nc">&nbsp;                        exit();</b>
+&nbsp;                    } else {
+<b class="nc">&nbsp;                        System.out.println();</b>
+<b class="nc">&nbsp;                        System.out.println(&quot;Keep playing!&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(&quot;(Fun fact: 90% of gambling addicts quit right before they&#39;re about to hit it big)&quot;);</b>
+&nbsp;                    }
+&nbsp;                default:
+<b class="nc">&nbsp;                    System.out.println();</b>
+<b class="nc">&nbsp;                    System.out.println(&quot;Invalid input, try again&quot;);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void showActiveGames() {
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        if (gameList.length == 0) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;No active games at the moment&quot;);</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        System.out.println(&quot;Here are the active games:&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; gameList.length; i++) {</b>
+<b class="nc">&nbsp;            if (gameList[i].getPlayers().length != 0) {</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\&quot;&quot; + BOLD_COLOR + (i + 1) + &quot;\&quot;&quot; + RESET_COLOR + &quot;: &quot; + BOLD_COLOR + gameList[i].getName() + RESET_COLOR + &quot; (&quot; + gameList[i].getPlayers().length + &quot;/&quot; + gameList[i].getMaxPlayers() + &quot;)&quot;);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return the coordinates as a Vector2
+&nbsp;     */
+&nbsp;    public Vector2 stringToVector2(String coordinates) {
+<b class="nc">&nbsp;        String[] arrayXY = coordinates.split(&quot;,&quot;);</b>
+<b class="nc">&nbsp;        float x = Integer.parseInt(arrayXY[0].trim());</b>
+<b class="nc">&nbsp;        float y = Integer.parseInt(arrayXY[1].trim());</b>
+<b class="nc">&nbsp;        return new Vector2(x, y);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return true if there is a card placed in this position
+&nbsp;     */
+&nbsp;    public boolean checkCardCoordinates(String coordinates) {
+<b class="nc">&nbsp;        Vector2 coords = stringToVector2(coordinates);</b>
+<b class="nc">&nbsp;        for (Vector2 i : cliBoard.getCardsPositions()) {</b>
+<b class="nc">&nbsp;            if (coords.equals(i))</b>
+<b class="nc">&nbsp;                return true;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return true if I can place a card in this position
+&nbsp;     */
+&nbsp;    public boolean checkPlacementCoordinates(String coordinates) {
+<b class="nc">&nbsp;        if (!coordinates.matches(&quot;-?\\d+,-?\\d+&quot;)) {</b>
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        Vector2 coords = stringToVector2(coordinates);</b>
+<b class="nc">&nbsp;        for (Vector2 i : cliBoard.getAvailablePositions()) {</b>
+<b class="nc">&nbsp;            if (coords.equals(i))</b>
+<b class="nc">&nbsp;                return true;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printPlayerBoard() {
+<b class="nc">&nbsp;        cliBoard.printBoard();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Prints a card&#39;s face placed on the board based on its position
+&nbsp;     * The face shown could be both a back face or a front face (Gold or Resource)
+&nbsp;     *
+&nbsp;     * @param coordinates position of the card the user wants to see
+&nbsp;     */
+&nbsp;    public void printSelectedCard(String coordinates) {
+&nbsp;        PlayableCardFacePrinter printer;
+<b class="nc">&nbsp;        PlayableCard selectedCard = placedCards.get(stringToVector2(coordinates));</b>
+<b class="nc">&nbsp;        if (selectedCard.getActiveFace() == selectedCard.getBackside()) {</b>
+<b class="nc">&nbsp;            printer = new PlayableCardBacksidePrinter(selectedCard.getBackside());</b>
+<b class="nc">&nbsp;        } else if (selectedCard.getFrontside().isGold()) {</b>
+<b class="nc">&nbsp;            printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) selectedCard.getFrontside());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            printer = new PlayableCardFrontsidePrinter(selectedCard.getFrontside());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        printer.printCard();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Prints the player&#39;s hand (both face for all three cards, that could be Resource or Gold cards)
+&nbsp;     * If the player has already placed a card, it shows the remaining two cards
+&nbsp;     */
+&nbsp;    public void printPlayerHand() {
+&nbsp;        PlayableCardFacePrinter printer;
+<b class="nc">&nbsp;        int n = (Store.getGameState() == GameState.DRAWING) ? 2 : 3;</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; n; i++) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Card no. &quot; + (i + 1));</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Front:&quot;);</b>
+<b class="nc">&nbsp;            if (playerHand.get(i).getFrontside().isGold()) {</b>
+<b class="nc">&nbsp;                printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) playerHand.get(i).getFrontside());</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                printer = new PlayableCardFrontsidePrinter(playerHand.get(i).getFrontside());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            printer.printCard();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Back:&quot;);</b>
+<b class="nc">&nbsp;            printer = new PlayableCardBacksidePrinter(playerHand.get(i).getBackside());</b>
+<b class="nc">&nbsp;            printer.printCard();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sends a &quot;placed card&quot; message and sets the new card in the board grid and this turn state to Drawing
+&nbsp;     * Saves the card placed and its coordinates for an eventual undo/deletion of the card called by the server
+&nbsp;     *
+&nbsp;     * @param n           the index of the card in the hand (0-2)
+&nbsp;     * @param face        string with allowed values &quot;front&quot; or &quot;back&quot;
+&nbsp;     * @param coordinates string with the coordinates, written as &quot;x,y&quot;
+&nbsp;     */
+&nbsp;    public void placeCard(int n, String face, String coordinates) {
+&nbsp;        PlayableCardFace placedCardFace;
+<b class="nc">&nbsp;        Vector2 coords = stringToVector2(coordinates);</b>
+<b class="nc">&nbsp;        lastPlacedCard = playerHand.get(n);</b>
+<b class="nc">&nbsp;        lastPlacedCoordinates = coords;</b>
+<b class="nc">&nbsp;        if (face.equals(&quot;front&quot;)) {</b>
+<b class="nc">&nbsp;            placedCardFace = playerHand.get(n).getFrontside();</b>
+<b class="nc">&nbsp;            lastPlacedCard.setActiveFace(lastPlacedCard.getFrontside());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            placedCardFace = playerHand.get(n).getBackside();</b>
+<b class="nc">&nbsp;            lastPlacedCard.setActiveFace(lastPlacedCard.getBackside());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        Store.getController().sendPlacedCardMessage(placedCardFace, coords);</b>
+<b class="nc">&nbsp;        cliBoard.addCardToGrid(lastPlacedCard.getActiveFace(), lastPlacedCoordinates);</b>
+<b class="nc">&nbsp;        Store.setGameState(GameState.DRAWING);</b>
+<b class="nc">&nbsp;        placedCards.put(lastPlacedCoordinates, lastPlacedCard);</b>
+<b class="nc">&nbsp;        cliBoard.addCardsPositions(lastPlacedCoordinates);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;placement accepted&quot; message
+&nbsp;     * Removes the placed card from player&#39;s hand
+&nbsp;     */
+&nbsp;    public void placementAccepted() {
+<b class="nc">&nbsp;        for (int i = 0; i &lt; 3; i++) {</b>
+<b class="nc">&nbsp;            if (playerHand.get(i).equals(lastPlacedCard)) {</b>
+<b class="nc">&nbsp;                playerHand.remove(i);</b>
+&nbsp;                break;
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called by the controller, handles &quot;undo placement&quot; error message
+&nbsp;     * Deletes the card from the board grid and re-sets this turn state from Drawing to Placing
+&nbsp;     */
+&nbsp;    public void undoPlacement() {
+<b class="nc">&nbsp;        clearConsole();</b>
+<b class="nc">&nbsp;        cliBoard.removeCardFromGrid(lastPlacedCoordinates);</b>
+<b class="nc">&nbsp;        placedCards.remove(lastPlacedCoordinates, lastPlacedCard);</b>
+<b class="nc">&nbsp;        cliBoard.removeCardsPositions(lastPlacedCoordinates);</b>
+<b class="nc">&nbsp;        Store.setGameState(GameState.PLACING);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;You don&#39;t have the resources to place this card here&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Try placing another card or flip this one&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Select an action or enter \&quot;commands\&quot; to see this game&#39;s commands&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;&gt;&gt;&gt;&quot;);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printPlayerStats() {
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Points: &quot; + RESET_COLOR + points);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Items owned:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(itemsOwned.toStringCLI());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Prints the visible face of all 6 drawable cards
+&nbsp;     */
+&nbsp;    public void printDrawableCards() {
+&nbsp;        PlayableCardFacePrinter printer;
+<b class="nc">&nbsp;        System.out.println(&quot;Gold cards:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 1 (Back side):&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableCardBacksidePrinter(drawableCards.getFirst().getBackside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 2 (Front side):&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) drawableCards.get(1).getFrontside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 3 (Front side):&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) drawableCards.get(2).getFrontside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Resource cards:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 4 (Back side):&quot;);</b>
+<b class="nc">&nbsp;        printer = new PlayableCardBacksidePrinter(drawableCards.get(3).getBackside());</b>
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 5 (Front side):&quot;);</b>
+<b class="nc">&nbsp;        if (drawableCards.get(4).getFrontside().isGold()) {</b>
+<b class="nc">&nbsp;            printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) drawableCards.get(4).getFrontside());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            printer = new PlayableCardFrontsidePrinter(drawableCards.get(4).getFrontside());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        printer.printCard();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Card no. 6 (Front side):&quot;);</b>
+<b class="nc">&nbsp;        if (drawableCards.get(5).getFrontside().isGold()) {</b>
+<b class="nc">&nbsp;            printer = new PlayableGoldCardFrontsidePrinter((PlayableGoldCardFrontside) drawableCards.get(5).getFrontside());</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            printer = new PlayableCardFrontsidePrinter(drawableCards.get(5).getFrontside());</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        printer.printCard();</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setDrawableCards(ArrayList&lt;PlayableCard&gt; newDrawableCards) {
+<b class="nc">&nbsp;        this.drawableCards = newDrawableCards;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printPlayerObjectives() {
+&nbsp;        ObjectivePrinter objectivePrinter;
+<b class="nc">&nbsp;        System.out.println(&quot;Common objectives:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(objectiveCards[0]);</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(objectiveCards[1]);</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Your secret objective:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        objectivePrinter = new ObjectivePrinter(objectiveCards[2]);</b>
+<b class="nc">&nbsp;        objectivePrinter.print();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setScores(HashMap&lt;String, Integer&gt; scores) {
+<b class="nc">&nbsp;        this.scores = scores;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Prints all players with their current points
+&nbsp;     */
+&nbsp;    public void printGameLeaderboard() {
+<b class="nc">&nbsp;        scores.forEach((key, value) -&gt; System.out.println(BOLD_COLOR + key + &quot;: &quot; + value + &quot; points&quot;));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printError(String error) {
+<b class="nc">&nbsp;        System.out.println(RED_COLOR + error + RESET_COLOR);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printCommands() {
+<b class="nc">&nbsp;        System.out.println(&quot;Game commands:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Commands\&quot;:\t\t\t&quot; + RESET_COLOR + &quot;If you are here I guess you figured it out :)&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Board\&quot;:\t\t\t&quot; + RESET_COLOR + &quot;Show your board, as a map of cards with coordinates&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Place\&quot;:\t\t\t&quot; + RESET_COLOR + &quot;Place a card on the board&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Card\&quot;:\t\t\t\t&quot; + RESET_COLOR + &quot;Show a card details; you will be required to input its coordinates&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Hand\&quot;:\t\t\t\t&quot; + RESET_COLOR + &quot;Show the three cards in your hand&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Objectives\&quot;:\t\t&quot; + RESET_COLOR + &quot;Show your objectives&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Stats\&quot;:\t\t\t&quot; + RESET_COLOR + &quot;Show your stats; stats include your points and your items&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Leaderboard\&quot;:\t\t&quot; + RESET_COLOR + &quot;Show the current game leaderboard&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Drawable Cards\&quot;:\t&quot; + RESET_COLOR + &quot;Show the six cards you can choose to draw&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;\&quot;Draw\&quot;:\t\t\t\t&quot; + RESET_COLOR + &quot;Choose the card you want to draw; you will be asked its number&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;\t\t\t\t\t(Drawing a card will end your turn)&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void clearConsole() {
+<b class="nc">&nbsp;        System.out.println(System.lineSeparator().repeat(50));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public CLIBoard getCliBoard() {
+<b class="nc">&nbsp;        return cliBoard;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public GameItemsCollection getItemsOwned() {
+<b class="nc">&nbsp;        return itemsOwned;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void printRules() {
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;COMPONENTS&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The game is composed of 40 Resource cards, 40 gold cards, 6 starter cards and 16 Objectives.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Each card has a front and a back face, both with 4 corners.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Corners can be visible or hidden, and if visible can be empty or hold an item.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;These items are held by the player as long as the symbol is visible.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Items are Resources (Plant, Animal, Fungi or Insect), or Objects (Quill, Inkwell or Manuscript).&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;On the back of Resource and Gold cards, there are 4 visible empty corners and 1 permanent Resource.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;On the back of Starter cards there can be 1 or more permanent Resources.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Resource and Gold cards can give points when placed.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Gold cards have requirements of Resources needed in the play area to be able to be placed.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;GAME OVERVIEW&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Play and place your cards carefully to benefit from the Resources and the Objects to:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- Play cards to win immediate points&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- Fulfill endgame Objectives&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The first player to reach 20 points triggers the end of the game.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Do not hesitate to cover and lose Resources to develop your play area.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;GAME SETUP&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Each player randomly receives one Starter card.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;They choose which face of the card they want to show and that face will be played.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Each player then receives 2 Resource cards and 1 Gold card.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The first two Objectives are common Objectives:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- At the end of the game, all the players may score points if they fulfill the conditions.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Each player then receives 2 Objectives, they look at them and choose one of them.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;This is their secret Objective:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- At the end of game, if you fulfill the conditions you will score the points.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The first player is chosen at random.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;PLAYING THE GAME&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;A game consists of several rounds that players take one after another.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;In turn, the player must perform the following two actions in order:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- Play a card from their hand&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;-- Draw a card&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Play a card from their hand:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The player chooses one of the 3 cards in their hand and places it in their play area,&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;according to the illustration and respecting these 2 rules:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Placement rule:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The card must cover one or several visible corners of cards already present in their play area.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;It cannot cover more than one corner of the same card.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Only the card already present in the play area may contain the necessary visible corners.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;If the player does not like the front of the card, they can play it face-down.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Gold cards rule:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;To place the Gold cards, the player must possess the indicated Resources visible in their play area.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The Resources must be visible before they place the card, but they may be covered afterwards.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Scoring points:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;If the card placed allows the player to score points, they are immediately added.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Draw a card:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;After placing a card in their play area, the player chooses a new card either from the four face-up drawable&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;cards (a new is then revealed to replace the one just taken), or the first card from one of the two decks.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;END OF GAME&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The end of the game is triggered when a player reaches 20 points (or more) or if the two decks are empty.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Players finish the round and then each have a last turn before the game ends.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The points from the Objectives (2 common Objectives + the secret Objective) are added to the points already scored.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The player with the most points win the game.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;In case of a tie, the player with the most Objective points wins.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;If there is still a tie, the players share the victory.&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;CARD DETAILS&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Items:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Resources:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(RED_COLOR + &quot;Fungi: &quot; + FUNGI_EMOJI + &quot;, &quot; + GREEN_COLOR + &quot;Plant: &quot; + PLANT_EMOJI + &quot;, &quot; + CYAN_COLOR + &quot;Animal: &quot; + ANIMAL_EMOJI + &quot;, &quot; + PURPLE_COLOR + &quot;Insect: &quot; + INSECT_EMOJI + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Objects:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Quill: &quot; + QUILL_EMOJI + &quot;, Inkwell: &quot; + INKWELL_EMOJI + &quot;, Manuscript: &quot; + MANUSCRIPT_EMOJI);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Points:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Resource cards:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(ONE_EMOJI + &quot;: 1 point&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Gold cards:&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(THREE_EMOJI + &quot;: 3 points, &quot; + FIVE_EMOJI + &quot;: 5 points&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(ONE_EMOJI + QUILL_EMOJI + &quot;: 1 point per visible Object in the play area of the player, including this card&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;Adding an Object later in the play area does not give the right to win an additional point&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(TWO_EMOJI + CORNER_COVER_EMOJI + &quot;: 2 points per corner covered by this card&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+<b class="nc">&nbsp;        System.out.println(BOLD_COLOR + &quot;Objectives:&quot; + RESET_COLOR);</b>
+<b class="nc">&nbsp;        System.out.println(TWO_EMOJI + QUILL_EMOJI + QUILL_EMOJI + &quot;: 2 points per pair of identical Objects visible in the play area of the player&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(THREE_EMOJI + QUILL_EMOJI + INKWELL_EMOJI + MANUSCRIPT_EMOJI + &quot;: 3 points per set of 3 different Objects visible in the play area of the player&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(PLANT_EMOJI + PLANT_EMOJI + PLANT_EMOJI + &quot;: 2 points per set of 3 identical Resources visible in the play area of the player&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(TWO_EMOJI + PURPLE_COLOR + &quot; █████ █████ █████&quot; + RESET_COLOR + &quot;: 2 points per identical pattern in the play area of the player&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(THREE_EMOJI + RED_COLOR + &quot; █████ &quot; + CYAN_COLOR + &quot;█████ █████&quot; + RESET_COLOR + &quot;: 3 points per identical pattern in the play area of the player&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;The player must respect the direction and the colors&quot;);</b>
+<b class="nc">&nbsp;        System.out.println(&quot;When counting the Objective points, each Resource or Gold card in the play area may only be counted once&quot;);</b>
+<b class="nc">&nbsp;        System.out.println();</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

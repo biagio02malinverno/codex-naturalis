@@ -1,0 +1,186 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Application</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03</a>
+</div>
+
+<h1>Coverage Summary for Class: Application (it.polimi.ingsw.lb03)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Application</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.sounds.Audio;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.TimeManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.scenes.instances.MainMenu;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GUIController;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;import javafx.application.Platform;
+&nbsp;import javafx.event.Event;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;import javafx.stage.Stage;
+&nbsp;
+&nbsp;import java.awt.*;
+&nbsp;import java.net.URL;
+&nbsp;
+<b class="nc">&nbsp;public class Application extends javafx.application.Application {</b>
+&nbsp;    public static void main(String[] args) {
+<b class="nc">&nbsp;        launch();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void start(Stage stage) {
+<b class="nc">&nbsp;        stage.setTitle(&quot;Codex Naturalis&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        boolean isMac = System.getProperty(&quot;os.name&quot;).toLowerCase().contains(&quot;mac&quot;);</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            if (isMac) {</b>
+&nbsp;                // For MacOS we have to use AWT to set the icon. this prints a warning but it&#39;s the only way
+<b class="nc">&nbsp;                Platform.runLater(() -&gt; {</b>
+<b class="nc">&nbsp;                    final Toolkit defaultToolkit = Toolkit.getDefaultToolkit();</b>
+<b class="nc">&nbsp;                    final URL imageResource = Application.class.getResource(&quot;/mac_icon.png&quot;);</b>
+<b class="nc">&nbsp;                    final java.awt.Image image = defaultToolkit.getImage(imageResource);</b>
+<b class="nc">&nbsp;                    Taskbar.getTaskbar().setIconImage(image);</b>
+&nbsp;                });
+&nbsp;            } else {
+&nbsp;                // For Windows and Linux we can use JavaFX
+<b class="nc">&nbsp;                Image icon = new Image(&quot;/icon.png&quot;);</b>
+<b class="nc">&nbsp;                stage.getIcons().add(icon);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (Exception e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(&quot;Could not load app icon: &quot; + e.getMessage());</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // Audio is played only in GUI mode
+<b class="nc">&nbsp;        Audio audio = new Audio();</b>
+<b class="nc">&nbsp;        Store.setAudio(audio);</b>
+<b class="nc">&nbsp;        Logger.log.Info(&quot;Audio streams created&quot;);</b>
+<b class="nc">&nbsp;        audio.playMusic();</b>
+<b class="nc">&nbsp;        Logger.log.Info(&quot;Music playing&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        stage.setOnCloseRequest(this::closeApplication);</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.setController(new GUIController());</b>
+<b class="nc">&nbsp;        TimeManager.getInstance().startGameLoop();</b>
+&nbsp;
+<b class="nc">&nbsp;        stage.setMinHeight(100d);</b>
+<b class="nc">&nbsp;        stage.setMinWidth(200d);</b>
+<b class="nc">&nbsp;        stage.setWidth(900);</b>
+<b class="nc">&nbsp;        stage.setHeight(600);</b>
+&nbsp;
+<b class="nc">&nbsp;        ScenesManager.getInstance().setStage(stage);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().loadScene(new MainMenu());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void closeApplication(Event e) {
+<b class="nc">&nbsp;        Store.getController().closeSocket();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

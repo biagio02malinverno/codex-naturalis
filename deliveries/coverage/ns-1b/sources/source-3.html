@@ -1,0 +1,372 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameItemsCollection</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models</a>
+</div>
+
+<h1>Coverage Summary for Class: GameItemsCollection (it.polimi.ingsw.lb03.models)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameItemsCollection</td>
+<td class="coverageStat">
+  <span class="percent">
+    73,3%
+  </span>
+  <span class="absValue">
+    (22/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    54,1%
+  </span>
+  <span class="absValue">
+    (20/37)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,5%
+  </span>
+  <span class="absValue">
+    (62/81)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameItemsCollection$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    74,2%
+  </span>
+  <span class="absValue">
+    (23/31)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    54,1%
+  </span>
+  <span class="absValue">
+    (20/37)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,8%
+  </span>
+  <span class="absValue">
+    (63/82)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.CardItem;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.CLI.CLIUtil.*;
+&nbsp;
+&nbsp;/**
+&nbsp; * Used to keep track of the items (resources or objects) a card contains
+&nbsp; */
+&nbsp;public class GameItemsCollection implements Serializable {
+&nbsp;
+<b class="fc">&nbsp;    private int animal = 0;</b>
+<b class="fc">&nbsp;    private int fungi = 0;</b>
+<b class="fc">&nbsp;    private int insect = 0;</b>
+<b class="fc">&nbsp;    private int plant = 0;</b>
+<b class="fc">&nbsp;    private int inkwell = 0;</b>
+<b class="fc">&nbsp;    private int manuscript = 0;</b>
+<b class="fc">&nbsp;    private int quill = 0;</b>
+&nbsp;
+<b class="fc">&nbsp;    public GameItemsCollection() {</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public GameItemsCollection(int animal, int fungi, int insect, int plant) {</b>
+<b class="fc">&nbsp;        this.animal = animal;</b>
+<b class="fc">&nbsp;        this.fungi = fungi;</b>
+<b class="fc">&nbsp;        this.insect = insect;</b>
+<b class="fc">&nbsp;        this.plant = plant;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public GameItemsCollection(int animal, int fungi, int insect, int plant, int inkwell, int manuscript, int quill) {</b>
+<b class="fc">&nbsp;        this.animal = animal;</b>
+<b class="fc">&nbsp;        this.fungi = fungi;</b>
+<b class="fc">&nbsp;        this.insect = insect;</b>
+<b class="fc">&nbsp;        this.plant = plant;</b>
+<b class="fc">&nbsp;        this.inkwell = inkwell;</b>
+<b class="fc">&nbsp;        this.manuscript = manuscript;</b>
+<b class="fc">&nbsp;        this.quill = quill;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public GameItemsCollection copy() {
+<b class="nc">&nbsp;        return new GameItemsCollection(animal, fungi, insect, plant, inkwell, manuscript, quill);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void remove(CardItem item) {
+<b class="fc">&nbsp;        add(item, -1);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void add(CardItem item) {
+<b class="fc">&nbsp;        add(item, 1);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void add(CardItem item, int amount) {
+<b class="fc">&nbsp;        if (item == null)</b>
+&nbsp;            return;
+&nbsp;
+<b class="pc">&nbsp;        switch (item) {</b>
+<b class="fc">&nbsp;            case FUNGI -&gt; addFungi(amount);</b>
+<b class="nc">&nbsp;            case ANIMAL -&gt; addAnimal(amount);</b>
+<b class="nc">&nbsp;            case INSECT -&gt; addInsect(amount);</b>
+<b class="fc">&nbsp;            case PLANT -&gt; addPlant(amount);</b>
+<b class="fc">&nbsp;            case QUILL -&gt; addQuill(amount);</b>
+<b class="nc">&nbsp;            case INKWELL -&gt; addInkwell(amount);</b>
+<b class="nc">&nbsp;            case MANUSCRIPT -&gt; addManuscript(amount);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addAnimal(int animal) {
+<b class="nc">&nbsp;        this.animal += animal;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addFungi(int fungi) {
+<b class="fc">&nbsp;        this.fungi += fungi;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addInsect(int insect) {
+<b class="nc">&nbsp;        this.insect += insect;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addPlant(int plant) {
+<b class="fc">&nbsp;        this.plant += plant;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addInkwell(int inkwell) {
+<b class="fc">&nbsp;        this.inkwell += inkwell;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addManuscript(int manuscript) {
+<b class="nc">&nbsp;        this.manuscript += manuscript;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addQuill(int quill) {
+<b class="fc">&nbsp;        this.quill += quill;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getAnimal() {
+<b class="fc">&nbsp;        return animal;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getFungi() {
+<b class="fc">&nbsp;        return fungi;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getInsect() {
+<b class="fc">&nbsp;        return insect;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getPlant() {
+<b class="fc">&nbsp;        return plant;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getInkwell() {
+<b class="fc">&nbsp;        return inkwell;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getManuscript() {
+<b class="fc">&nbsp;        return manuscript;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getQuill() {
+<b class="fc">&nbsp;        return quill;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getCollectionLenght() {
+<b class="nc">&nbsp;        return animal + fungi + insect + plant + inkwell + manuscript;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds the items of the given collection to this collection by summing them
+&nbsp;     *
+&nbsp;     * @param collection the collection to add
+&nbsp;     */
+&nbsp;    public void add(GameItemsCollection collection) {
+<b class="fc">&nbsp;        this.animal += collection.getAnimal();</b>
+<b class="fc">&nbsp;        this.fungi += collection.getFungi();</b>
+<b class="fc">&nbsp;        this.insect += collection.getInsect();</b>
+<b class="fc">&nbsp;        this.plant += collection.getPlant();</b>
+<b class="fc">&nbsp;        this.inkwell += collection.getInkwell();</b>
+<b class="fc">&nbsp;        this.manuscript += collection.getManuscript();</b>
+<b class="fc">&nbsp;        this.quill += collection.getQuill();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Removes the items of the given collection from this collection by subtracting them
+&nbsp;     *
+&nbsp;     * @param collection the collection to remove
+&nbsp;     */
+&nbsp;    public void remove(GameItemsCollection collection) {
+<b class="fc">&nbsp;        this.animal -= collection.getAnimal();</b>
+<b class="fc">&nbsp;        this.fungi -= collection.getFungi();</b>
+<b class="fc">&nbsp;        this.insect -= collection.getInsect();</b>
+<b class="fc">&nbsp;        this.plant -= collection.getPlant();</b>
+<b class="fc">&nbsp;        this.inkwell -= collection.getInkwell();</b>
+<b class="fc">&nbsp;        this.manuscript -= collection.getManuscript();</b>
+<b class="fc">&nbsp;        this.quill -= collection.getQuill();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if this collection contains the resources of the given collection
+&nbsp;     *
+&nbsp;     * @param collection the collection to check
+&nbsp;     * @return true if this collection contains the resources of the given collection, false otherwise
+&nbsp;     */
+&nbsp;    public boolean containsResources(GameItemsCollection collection) {
+<b class="pc">&nbsp;        return this.animal &gt;= collection.getAnimal() &amp;&amp;</b>
+<b class="fc">&nbsp;                this.fungi &gt;= collection.getFungi() &amp;&amp;</b>
+<b class="pc">&nbsp;                this.insect &gt;= collection.getInsect() &amp;&amp;</b>
+<b class="pc">&nbsp;                this.plant &gt;= collection.getPlant();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;Integer&gt; asList() {
+<b class="nc">&nbsp;        return Arrays.asList(</b>
+<b class="nc">&nbsp;                animal,</b>
+<b class="nc">&nbsp;                fungi,</b>
+<b class="nc">&nbsp;                insect,</b>
+<b class="nc">&nbsp;                plant,</b>
+<b class="nc">&nbsp;                inkwell,</b>
+<b class="nc">&nbsp;                manuscript,</b>
+<b class="nc">&nbsp;                quill</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String toString() {
+<b class="fc">&nbsp;        return &quot;GameItemsCollection{&quot; +</b>
+&nbsp;                &quot;animal=&quot; + animal +
+&nbsp;                &quot;, fungi=&quot; + fungi +
+&nbsp;                &quot;, insect=&quot; + insect +
+&nbsp;                &quot;, plant=&quot; + plant +
+&nbsp;                &quot;, inkwell=&quot; + inkwell +
+&nbsp;                &quot;, manuscript=&quot; + manuscript +
+&nbsp;                &quot;, quill=&quot; + quill +
+&nbsp;                &#39;}&#39;;
+&nbsp;    }
+&nbsp;
+&nbsp;    public String toStringCLI() {
+<b class="nc">&nbsp;        return RED_COLOR + &quot;FUNGI = &quot; + fungi + &quot;, &quot; +</b>
+&nbsp;                GREEN_COLOR + &quot;PLANT = &quot; + plant + &quot;, &quot; +
+&nbsp;                CYAN_COLOR + &quot;ANIMAL = &quot; + animal + &quot;, &quot; +
+&nbsp;                PURPLE_COLOR + &quot;INSECT = &quot; + insect + &quot;\n&quot; +
+&nbsp;                RESET_COLOR + &quot;INKWELL = &quot; + inkwell + &quot;, &quot; +
+&nbsp;                &quot;MANUSCRIPT = &quot; + manuscript + &quot;, &quot; +
+&nbsp;                &quot;QUILL = &quot; + quill;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean equals(Object o) {
+<b class="pc">&nbsp;        if (this == o) return true;</b>
+<b class="pc">&nbsp;        if (o == null || getClass() != o.getClass()) return false;</b>
+<b class="fc">&nbsp;        GameItemsCollection that = (GameItemsCollection) o;</b>
+<b class="pc">&nbsp;        return animal == that.animal &amp;&amp; fungi == that.fungi &amp;&amp; insect == that.insect &amp;&amp; plant == that.plant &amp;&amp; inkwell == that.inkwell &amp;&amp; manuscript == that.manuscript &amp;&amp; quill == that.quill;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int hashCode() {
+<b class="nc">&nbsp;        return Objects.hash(animal, fungi, insect, plant, inkwell, manuscript, quill);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

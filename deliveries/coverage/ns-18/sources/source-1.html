@@ -1,0 +1,271 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CustomScene</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.scenes</a>
+</div>
+
+<h1>Coverage Summary for Class: CustomScene (it.polimi.ingsw.lb03.GUI.scenes)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CustomScene</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/40)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.scenes;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.GameEntity;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.GameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.GameUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.javafx.ResizableCanvas;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.InputManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.camera.Camera;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.camera.WASDCamera;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import javafx.scene.Scene;
+&nbsp;import javafx.scene.canvas.Canvas;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;import javafx.scene.layout.StackPane;
+&nbsp;import javafx.scene.paint.Color;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * basic scene of the game that provides useful built in functionalities
+&nbsp; * such as event handling, a stack pane and a resizable canvas.  &lt;br&gt;
+&nbsp; * A scene is populated by instantiating game entities
+&nbsp; **/
+&nbsp;public abstract class CustomScene extends Scene {
+<b class="nc">&nbsp;    private final List&lt;GameObject&gt; gameObjects = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;    private final List&lt;GameUI&gt; gameUIs = new ArrayList&lt;&gt;();</b>
+&nbsp;    private final StackPane stackPane;
+&nbsp;    private final Canvas gameCanvas;
+&nbsp;    private final GraphicsContext gc;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * sets up the basic components for the scene as a stack pane and a canvas
+&nbsp;     **/
+&nbsp;    public CustomScene() {
+<b class="nc">&nbsp;        super(new StackPane(), ScenesManager.getInstance().getStageWidth(), ScenesManager.getInstance().getStageHeight());</b>
+&nbsp;
+<b class="nc">&nbsp;        stackPane = (StackPane) getRoot();</b>
+&nbsp;
+<b class="nc">&nbsp;        gameCanvas = new ResizableCanvas(ScenesManager.getInstance().getStageWidth(), ScenesManager.getInstance().getStageWidth());</b>
+<b class="nc">&nbsp;        gc = gameCanvas.getGraphicsContext2D();</b>
+&nbsp;
+<b class="nc">&nbsp;        stackPane.getChildren().add(gameCanvas);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this method is called immediately after scene creation,
+&nbsp;     * event handlers for the scene are set up here
+&nbsp;     **/
+&nbsp;    public final void awake() {
+<b class="nc">&nbsp;        gameCanvas.setOnKeyPressed(e -&gt; InputManager.getInstance().handleKeysPressed(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnKeyReleased(e -&gt; InputManager.getInstance().handleKeysReleased(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnMouseMoved(e -&gt; InputManager.getInstance().handleMouseMoved(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnMouseDragged(e -&gt; InputManager.getInstance().handleMouseMoved(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnMousePressed(e -&gt; InputManager.getInstance().handleMousePressed(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnMouseReleased(e -&gt; InputManager.getInstance().handleMouseReleased(e));</b>
+<b class="nc">&nbsp;        gameCanvas.setOnScroll(e -&gt; InputManager.getInstance().handleMouseScroll(e));</b>
+<b class="nc">&nbsp;        start();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this method is called after the scene is created.&lt;br&gt;&lt;br&gt;
+&nbsp;     * Override this method for setting up the scene
+&nbsp;     **/
+&nbsp;    public void start() {
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this method is called after the start method.&lt;br&gt;&lt;br&gt;
+&nbsp;     * Override this method for instantiating entities and javafx components,
+&nbsp;     * the default build creates a WASDCamera for the scene
+&nbsp;     **/
+&nbsp;    public void build() {
+<b class="nc">&nbsp;        Camera deafultCamera = new WASDCamera(Vector2.zero);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().setActiveCamera(deafultCamera);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return scene stack pane, the root of the javafx scene
+&nbsp;     **/
+&nbsp;    public StackPane getStackPane() {
+<b class="nc">&nbsp;        return stackPane;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * instantiates the game entity in the scene. &lt;br&gt;
+&nbsp;     * Instantiated entities will be rendered on each frame
+&nbsp;     *
+&nbsp;     * @param gameEntity game entity to be instantiated
+&nbsp;     **/
+&nbsp;    public final void instantiate(GameEntity gameEntity) {
+<b class="nc">&nbsp;        if (gameEntity instanceof GameObject)</b>
+<b class="nc">&nbsp;            gameObjects.add((GameObject) gameEntity);</b>
+<b class="nc">&nbsp;        else if (gameEntity instanceof GameUI)</b>
+<b class="nc">&nbsp;            gameUIs.add((GameUI) gameEntity);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * destroys the game entity from the scene. &lt;br&gt;
+&nbsp;     * Destroyed entities won&#39;t be rendered
+&nbsp;     *
+&nbsp;     * @param gameEntity game entity to be destroyed
+&nbsp;     **/
+&nbsp;    public final void destroy(GameEntity gameEntity) {
+<b class="nc">&nbsp;        if (gameEntity instanceof GameObject)</b>
+<b class="nc">&nbsp;            gameObjects.remove((GameObject) gameEntity);</b>
+<b class="nc">&nbsp;        else if (gameEntity instanceof GameUI)</b>
+<b class="nc">&nbsp;            gameUIs.remove((GameUI) gameEntity);</b>
+<b class="nc">&nbsp;        gameEntity.cleanup();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean contains(GameUI ui) {
+<b class="nc">&nbsp;        return gameUIs.contains(ui);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * renders the scene and all game entities instantiated in it
+&nbsp;     **/
+&nbsp;    public final void render() {
+<b class="nc">&nbsp;        gc.clearRect(0, 0, getWidth(), getHeight());</b>
+<b class="nc">&nbsp;        gc.setFill(Color.BLACK);</b>
+<b class="nc">&nbsp;        gc.fillRect(0, 0, getWidth(), getHeight());</b>
+&nbsp;
+<b class="nc">&nbsp;        gameObjects.forEach(o -&gt; o.render(gc));</b>
+<b class="nc">&nbsp;        gameUIs.forEach(o -&gt; o.render(gc));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void remove(GameUI gameUI) {
+<b class="nc">&nbsp;        gameUIs.remove(gameUI);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public final void remove(GameObject gameObject) {
+<b class="nc">&nbsp;        gameObjects.remove(gameObject);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * renders the given gameUI on top of all the others entities from next frame
+&nbsp;     **/
+&nbsp;    public void renderAsLast(GameUI gameUI) {
+<b class="nc">&nbsp;        remove(gameUI);</b>
+<b class="nc">&nbsp;        instantiate(gameUI);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * renders the given gameObject on top of all the others entities from next frame
+&nbsp;     **/
+&nbsp;    public void renderAsLast(GameObject gameObject) {
+<b class="nc">&nbsp;        remove(gameObject);</b>
+<b class="nc">&nbsp;        instantiate(gameObject);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

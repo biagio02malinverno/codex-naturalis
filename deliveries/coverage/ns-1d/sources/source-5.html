@@ -1,0 +1,189 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ItemsCardPointsCondition</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models.cards.conditions</a>
+</div>
+
+<h1>Coverage Summary for Class: ItemsCardPointsCondition (it.polimi.ingsw.lb03.models.cards.conditions)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ItemsCardPointsCondition</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66,7%
+  </span>
+  <span class="absValue">
+    (2/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    19,6%
+  </span>
+  <span class="absValue">
+    (9/46)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    41%
+  </span>
+  <span class="absValue">
+    (16/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models.cards.conditions;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.Board;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * This class represents a condition that assigns points to the player based on the number of groups of items they have.
+&nbsp; * It can be used with both resources and objects.
+&nbsp; */
+&nbsp;public final class ItemsCardPointsCondition extends CardPointsCondition {
+&nbsp;    private final GameItemsCollection requiredItems;
+&nbsp;
+<b class="fc">&nbsp;    public ItemsCardPointsCondition(GameItemsCollection requiredItems) {</b>
+<b class="fc">&nbsp;        this.requiredItems = requiredItems;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int evaluate(Board board, int points) {
+&nbsp;        // We need a copy of the items held by the player
+<b class="fc">&nbsp;        GameItemsCollection items = new GameItemsCollection();</b>
+<b class="fc">&nbsp;        items.add(board.getItemsHeld());</b>
+&nbsp;
+&nbsp;        // We count how many groups of objects the player has
+<b class="fc">&nbsp;        int groups = 0;</b>
+<b class="pc">&nbsp;        while (items.getManuscript() &gt;= requiredItems.getManuscript() &amp;&amp;</b>
+<b class="fc">&nbsp;                items.getInkwell() &gt;= requiredItems.getInkwell() &amp;&amp;</b>
+<b class="pc">&nbsp;                items.getQuill() &gt;= requiredItems.getQuill() &amp;&amp;</b>
+<b class="fc">&nbsp;                items.getFungi() &gt;= requiredItems.getFungi() &amp;&amp;</b>
+<b class="pc">&nbsp;                items.getPlant() &gt;= requiredItems.getPlant() &amp;&amp;</b>
+<b class="pc">&nbsp;                items.getAnimal() &gt;= requiredItems.getAnimal() &amp;&amp;</b>
+<b class="pc">&nbsp;                items.getInsect() &gt;= requiredItems.getInsect()</b>
+&nbsp;        ) {
+&nbsp;            // We remove the group of items from the itemsHeld to avoid counting it again
+<b class="fc">&nbsp;            items.remove(requiredItems);</b>
+<b class="fc">&nbsp;            groups++;</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Logger.log.Debug(groups + &quot; groups of objects&quot; + &quot; (&quot; + groups * points + &quot; total points)&quot;);</b>
+<b class="fc">&nbsp;        return groups * points;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public PointConditionType getConditionType() {
+&nbsp;        // For objective cards purposes
+<b class="nc">&nbsp;        if (requiredItems.getAnimal() == 3) {</b>
+<b class="nc">&nbsp;            return PointConditionType.ANIMAL_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getFungi() == 3) {</b>
+<b class="nc">&nbsp;            return PointConditionType.FUNGI_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getInsect() == 3) {</b>
+<b class="nc">&nbsp;            return PointConditionType.INSECT_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getPlant() == 3) {</b>
+<b class="nc">&nbsp;            return PointConditionType.PLANT_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getManuscript() == 2) {</b>
+<b class="nc">&nbsp;            return PointConditionType.MANUSCRIPT_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getInkwell() == 2) {</b>
+<b class="nc">&nbsp;            return PointConditionType.INKWELL_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getQuill() == 2) {</b>
+<b class="nc">&nbsp;            return PointConditionType.QUILL_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getManuscript() == 1 &amp;&amp; requiredItems.getQuill() == 1 &amp;&amp; requiredItems.getInkwell() == 1) {</b>
+<b class="nc">&nbsp;            return PointConditionType.OBJECTS_COND;</b>
+&nbsp;        }
+&nbsp;        // For gold cards purposes
+<b class="nc">&nbsp;        else if (requiredItems.getInkwell() == 1 &amp;&amp; requiredItems.getQuill() == 0) {</b>
+<b class="nc">&nbsp;            return PointConditionType.INKWELL_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getQuill() == 1 &amp;&amp; requiredItems.getManuscript() == 0) {</b>
+<b class="nc">&nbsp;            return PointConditionType.QUILL_COND;</b>
+<b class="nc">&nbsp;        } else if (requiredItems.getManuscript() == 1 &amp;&amp; requiredItems.getInkwell() == 0) {</b>
+<b class="nc">&nbsp;            return PointConditionType.MANUSCRIPT_COND;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,349 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlaceableCardUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: PlaceableCardUI (it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlaceableCardUI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/72)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PlaceableCardUI$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/73)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GameState;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.*;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.SecondOrderDifferentialSolver;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.scenes.CustomScene;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import javafx.scene.input.MouseEvent;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * UI component used to drag cards in the game region
+&nbsp; **/
+&nbsp;public class PlaceableCardUI extends HoldableUI {
+&nbsp;    private final CardGameObject card;
+<b class="nc">&nbsp;    private boolean isDragging = false;</b>
+<b class="nc">&nbsp;    private boolean hasReleased = false;</b>
+<b class="nc">&nbsp;    private boolean wasHoveringHand = true;</b>
+&nbsp;    SecondOrderDifferentialSolver dynamics;
+&nbsp;
+<b class="nc">&nbsp;    private boolean flippin = false;</b>
+<b class="nc">&nbsp;    private boolean flipped = false;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a UI dragger for the given card
+&nbsp;     **/
+&nbsp;    public PlaceableCardUI(CardGameObject card) {
+<b class="nc">&nbsp;        super();</b>
+&nbsp;
+<b class="nc">&nbsp;        setSprite(card.getSprite());</b>
+<b class="nc">&nbsp;        this.card = card;</b>
+&nbsp;
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(card);</b>
+<b class="nc">&nbsp;        card.setActive(false);</b>
+&nbsp;
+<b class="nc">&nbsp;        TimeManager.getInstance().doLater(() -&gt; {</b>
+<b class="nc">&nbsp;            TimeManager.getInstance().addUpdater(this);</b>
+<b class="nc">&nbsp;            InputManager.getInstance().addMouseListener(this);</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    public void flip() {
+<b class="nc">&nbsp;        card.flip();</b>
+<b class="nc">&nbsp;        setSprite(card.getSprite());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public CardGameObject getCardGameObject() {
+<b class="nc">&nbsp;        return card;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onMousePressed(MouseEvent mouseEvent) {
+<b class="nc">&nbsp;        switch (mouseEvent.getButton()) {</b>
+&nbsp;            //on mouse left click
+<b class="nc">&nbsp;            case PRIMARY -&gt; handleLeftMouseClick();</b>
+&nbsp;            //on mouse right click
+<b class="nc">&nbsp;            case SECONDARY -&gt; handleRightMouseClick();</b>
+&nbsp;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleLeftMouseClick() {
+<b class="nc">&nbsp;        if (isDragging)</b>
+<b class="nc">&nbsp;            hasReleased = true;</b>
+&nbsp;        else
+<b class="nc">&nbsp;            handleDragStart();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDragStart() {
+&nbsp;        //do nothing if another dragger is already moving, panel is opened, or it&#39;s not time to place
+<b class="nc">&nbsp;        if (cantDrag())</b>
+&nbsp;            return;
+&nbsp;
+&nbsp;        //render this card as last (on top of all the other cards)
+<b class="nc">&nbsp;        prioritizeRendering();</b>
+&nbsp;
+<b class="nc">&nbsp;        isDragging = true;</b>
+<b class="nc">&nbsp;        DragManager.getInstance().handleDraggerPressed(this);</b>
+&nbsp;
+<b class="nc">&nbsp;        refreshDynamics();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDragEnd() {
+<b class="nc">&nbsp;        isDragging = false;</b>
+<b class="nc">&nbsp;        hasReleased = false;</b>
+<b class="nc">&nbsp;        DragManager.getInstance().handleDraggerReleased();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void prioritizeRendering() {
+<b class="nc">&nbsp;        CustomScene activeScene = ScenesManager.getInstance().getActiveScene();</b>
+<b class="nc">&nbsp;        activeScene.renderAsLast(this);</b>
+<b class="nc">&nbsp;        activeScene.renderAsLast(card);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private boolean cantDrag() {
+<b class="nc">&nbsp;        return DragManager.getInstance().isDragging() || PanelManager.getInstance().isPanelOpened() ||</b>
+<b class="nc">&nbsp;                Store.getGameState() != GameState.PLACING;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void refreshDynamics() {
+<b class="nc">&nbsp;        dynamics = new SecondOrderDifferentialSolver(1f, .6f, 1f, getTransform().getScreenPosition());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private void handleRightMouseClick() {
+<b class="nc">&nbsp;        flippin = true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleFlip() {
+<b class="nc">&nbsp;        float speed = 10 * ((flipped) ? -1 : 1);</b>
+&nbsp;
+<b class="nc">&nbsp;        float scale = getTransform().scale.y;</b>
+<b class="nc">&nbsp;        scale -= speed * TimeManager.getInstance().getDeltaTime();</b>
+<b class="nc">&nbsp;        Vector2 newScale = new Vector2(1, scale);</b>
+&nbsp;
+<b class="nc">&nbsp;        getTransform().scale = newScale;</b>
+<b class="nc">&nbsp;        card.getTransform().scale = newScale;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (scale &lt; 0 &amp;&amp; !flipped) {</b>
+<b class="nc">&nbsp;            card.flip();</b>
+<b class="nc">&nbsp;            setSprite(card.getSprite());</b>
+<b class="nc">&nbsp;            flipped = true;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (scale &gt;= 1 &amp;&amp; flipped) {</b>
+<b class="nc">&nbsp;            getTransform().scale = new Vector2(1, 1);</b>
+<b class="nc">&nbsp;            card.getTransform().scale = new Vector2(1, 1);</b>
+<b class="nc">&nbsp;            flipped = false;</b>
+<b class="nc">&nbsp;            flippin = false;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void update() {
+<b class="nc">&nbsp;        if (hasReleased) {</b>
+<b class="nc">&nbsp;            handleDragEnd();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (isDragging) {</b>
+<b class="nc">&nbsp;            handleDrag();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (flippin) {</b>
+<b class="nc">&nbsp;            handleFlip();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * handles mouse drag changing position and display mode
+&nbsp;     **/
+&nbsp;    private void handleDrag() {
+<b class="nc">&nbsp;        boolean isHoveringHand = DragManager.getInstance().getHand().isInsideCollider(getTransform().position);</b>
+&nbsp;
+&nbsp;        //if inside game zone turn into game object display mode
+<b class="nc">&nbsp;        if (wasHoveringHand &amp;&amp; !isHoveringHand || !wasHoveringHand &amp;&amp; isHoveringHand) {</b>
+<b class="nc">&nbsp;            setUIMode(isHoveringHand);</b>
+<b class="nc">&nbsp;            wasHoveringHand = isHoveringHand;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        //if not snapped on a placer follow mouse
+<b class="nc">&nbsp;        if (!DragManager.getInstance().isHoveringAPlacer(this))</b>
+<b class="nc">&nbsp;            followMouse();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * smooth mouse follow
+&nbsp;     **/
+&nbsp;    private void followMouse() {
+<b class="nc">&nbsp;        Vector2 target = InputManager.getInstance().getMousePositionThisFrame();</b>
+<b class="nc">&nbsp;        Vector2 desiredPosition = dynamics.solve(TimeManager.getInstance().getDeltaTime(), target);</b>
+<b class="nc">&nbsp;        setPosition(desiredPosition);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param isUIMode if true the card will be shown in screen coordinates,
+&nbsp;     *                 if false the card will be shown in world coordinates
+&nbsp;     **/
+&nbsp;    @Override
+&nbsp;    public void setUIMode(boolean isUIMode) {
+<b class="nc">&nbsp;        if (this.isActive() == isUIMode)</b>
+&nbsp;            return;
+&nbsp;
+<b class="nc">&nbsp;        this.setActive(isUIMode);</b>
+<b class="nc">&nbsp;        card.setActive(!isUIMode);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * sets position of both the card and the dragger
+&nbsp;     **/
+&nbsp;    @Override
+&nbsp;    public void setPosition(Vector2 position) {
+<b class="nc">&nbsp;        getTransform().position = position;</b>
+<b class="nc">&nbsp;        card.getTransform().position = ScenesManager.getInstance().getActiveCamera().screenToWorldCoords(position);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

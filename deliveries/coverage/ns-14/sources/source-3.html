@@ -1,0 +1,282 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PanelManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.gameManagers</a>
+</div>
+
+<h1>Coverage Summary for Class: PanelManager (it.polimi.ingsw.lb03.GUI.gameManagers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PanelManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/63)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.gameManagers;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.DrawableCardUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.HandDisplayerUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.PlaceableCardUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.DrawableCardContainer;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.ImageLoader;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.ObjectiveCardContainer;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.StatsContainer;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GameState;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.objective.ObjectiveCard;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCard;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;
+<b class="nc">&nbsp;public class PanelManager {</b>
+&nbsp;    private static PanelManager instance;
+&nbsp;
+&nbsp;    private DrawableCardContainer drawableCardContainer;
+&nbsp;    private ObjectiveCardContainer objectiveCardContainer;
+&nbsp;    public StatsContainer statsContainer;
+&nbsp;    private HandDisplayerUI hand;
+&nbsp;    private PlaceableCardUI placeableCardUI;
+<b class="nc">&nbsp;    private DrawableCardUI currentlyDraggedDrawableCard = null;</b>
+<b class="nc">&nbsp;    private int draggedCardPosition = -1;</b>
+<b class="nc">&nbsp;    private boolean wasHovering = false;</b>
+<b class="nc">&nbsp;    private boolean isPanelOpened = false;</b>
+&nbsp;
+&nbsp;
+&nbsp;    public static PanelManager getInstance() {
+<b class="nc">&nbsp;        if (instance == null)</b>
+<b class="nc">&nbsp;            instance = new PanelManager();</b>
+<b class="nc">&nbsp;        return instance;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void reset() {
+<b class="nc">&nbsp;        instance = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isPanelOpened() {
+<b class="nc">&nbsp;        return isPanelOpened;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setIsPanelOpened(boolean isPanelOpened) {
+<b class="nc">&nbsp;        this.isPanelOpened = isPanelOpened;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void setDrawableCardContainer(DrawableCardContainer drawableCardContainer) {
+<b class="nc">&nbsp;        this.drawableCardContainer = drawableCardContainer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setObjectiveCardContainer(ObjectiveCardContainer objectiveCardContainer) {
+<b class="nc">&nbsp;        this.objectiveCardContainer = objectiveCardContainer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setStatsContainer(StatsContainer statsContainer) {
+<b class="nc">&nbsp;        this.statsContainer = statsContainer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setHand(HandDisplayerUI hand) {
+<b class="nc">&nbsp;        this.hand = hand;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addGlobalObjectiveCards(List&lt;ObjectiveCard&gt; objectiveCards) {
+<b class="nc">&nbsp;        objectiveCardContainer.addObjectiveCard(ImageLoader.load(objectiveCards.get(0).getFrontImagePath()), 0);</b>
+<b class="nc">&nbsp;        objectiveCardContainer.addObjectiveCard(ImageLoader.load(objectiveCards.get(1).getFrontImagePath()), 1);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addSecretObjectiveCard(Image sprite) {
+<b class="nc">&nbsp;        objectiveCardContainer.addObjectiveCard(sprite, 2);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void handleDragStart(DrawableCardUI drawableCard) {
+<b class="nc">&nbsp;        currentlyDraggedDrawableCard = drawableCard;</b>
+<b class="nc">&nbsp;        draggedCardPosition = drawableCardContainer.removeDrawableCard(drawableCard);</b>
+&nbsp;
+<b class="nc">&nbsp;        placeableCardUI = new PlaceableCardUI(drawableCard.getCard());</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(placeableCardUI);</b>
+<b class="nc">&nbsp;        placeableCardUI.setActive(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void handleDragEnd() {
+<b class="nc">&nbsp;        if (!wasHovering) {</b>
+<b class="nc">&nbsp;            Store.getAudio().playButtonPressedSound();</b>
+<b class="nc">&nbsp;            drawableCardContainer.addDrawableCard(currentlyDraggedDrawableCard, draggedCardPosition);</b>
+<b class="nc">&nbsp;            ScenesManager.getInstance().getActiveScene().destroy(placeableCardUI);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            Store.getAudio().playCardDealtSound();</b>
+<b class="nc">&nbsp;            int pos = hand.removePlaceholder();</b>
+&nbsp;
+<b class="nc">&nbsp;            placeableCardUI.setActive(true);</b>
+<b class="nc">&nbsp;            hand.addPlaceableCard(pos, placeableCardUI);</b>
+&nbsp;
+<b class="nc">&nbsp;            if (draggedCardPosition == 0 || draggedCardPosition == 3)</b>
+<b class="nc">&nbsp;                placeableCardUI.flip();</b>
+&nbsp;
+<b class="nc">&nbsp;            ScenesManager.getInstance().getActiveScene().destroy(currentlyDraggedDrawableCard);</b>
+&nbsp;
+<b class="nc">&nbsp;            Store.getController().drawCard(draggedCardPosition);</b>
+&nbsp;
+<b class="nc">&nbsp;            Store.setGameState(GameState.WAITING);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        cleanup();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void cleanup() {
+<b class="nc">&nbsp;        currentlyDraggedDrawableCard = null;</b>
+<b class="nc">&nbsp;        placeableCardUI = null;</b>
+<b class="nc">&nbsp;        wasHovering = false;</b>
+<b class="nc">&nbsp;        draggedCardPosition = -1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void prioritizeRendering() {
+<b class="nc">&nbsp;        if (currentlyDraggedDrawableCard != null)</b>
+<b class="nc">&nbsp;            ScenesManager.getInstance().getActiveScene().renderAsLast(currentlyDraggedDrawableCard);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void checkHovering() {
+<b class="nc">&nbsp;        boolean isHoveringHand = hand.isInsideCollider(currentlyDraggedDrawableCard.getTransform().getScreenPosition())</b>
+<b class="nc">&nbsp;                &amp;&amp; hand.isInsideCollider(InputManager.getInstance().getMousePositionThisFrame());</b>
+&nbsp;
+<b class="nc">&nbsp;        if (wasHovering)</b>
+<b class="nc">&nbsp;            hand.updatePlaceholderPosition(currentlyDraggedDrawableCard.getTransform().getScreenPosition());</b>
+&nbsp;
+<b class="nc">&nbsp;        if (!wasHovering &amp;&amp; !isPanelOpened &amp;&amp; isHoveringHand) {</b>
+<b class="nc">&nbsp;            wasHovering = true;</b>
+<b class="nc">&nbsp;            hand.addPlaceholder(currentlyDraggedDrawableCard.getTransform().getScreenPosition());</b>
+<b class="nc">&nbsp;        } else if (wasHovering &amp;&amp; (isPanelOpened || !isHoveringHand)) {</b>
+<b class="nc">&nbsp;            wasHovering = false;</b>
+<b class="nc">&nbsp;            hand.removePlaceholder();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void updateDrawableCards(List&lt;PlayableCard&gt; cards) {
+<b class="nc">&nbsp;        drawableCardContainer.clearDrawableCards();</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; cards.size(); i++) {</b>
+<b class="nc">&nbsp;            if (cards.get(i) == null) {</b>
+&nbsp;                // No Card
+&nbsp;                continue;
+&nbsp;            }
+<b class="nc">&nbsp;            if (i == 0 || i == 3) {</b>
+&nbsp;                // Covered cards
+<b class="nc">&nbsp;                cards.get(i).setActiveFace(cards.get(i).getBackside());</b>
+&nbsp;            } else {
+&nbsp;                // Uncovered cards
+<b class="nc">&nbsp;                cards.get(i).setActiveFace(cards.get(i).getFrontside());</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        List&lt;CardGameObject&gt; cardObjects = cards.stream().map(CardGameObject::new).collect(Collectors.toList());</b>
+<b class="nc">&nbsp;        drawableCardContainer.addDrawableCard(cardObjects);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void updateStats(GameItemsCollection items, int points) {
+<b class="nc">&nbsp;        statsContainer.updateStats(items, points);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isDragging() {
+<b class="nc">&nbsp;        return currentlyDraggedDrawableCard != null;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

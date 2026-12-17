@@ -1,0 +1,193 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > SocketClientHandler</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.network.server</a>
+</div>
+
+<h1>Coverage Summary for Class: SocketClientHandler (it.polimi.ingsw.lb03.network.server)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SocketClientHandler</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/20)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.network.server;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessage;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.io.ObjectInputStream;
+&nbsp;import java.io.ObjectOutputStream;
+&nbsp;import java.net.Socket;
+&nbsp;import java.net.SocketTimeoutException;
+&nbsp;
+&nbsp;/**
+&nbsp; * SocketClientHandler is a thread that handles communication with a client via a socket.
+&nbsp; * It offers methods to read and write SocketMessages to and from the client.
+&nbsp; */
+&nbsp;public abstract class SocketClientHandler extends Thread {
+&nbsp;    protected final Socket clientSocket;
+&nbsp;    private final ObjectOutputStream output;
+&nbsp;    private final ObjectInputStream input;
+&nbsp;
+<b class="nc">&nbsp;    public SocketClientHandler(Socket clientSocket) throws IOException {</b>
+<b class="nc">&nbsp;        this.clientSocket = clientSocket;</b>
+&nbsp;
+&nbsp;        // Streams used to communicate with the client via serialized objects
+<b class="nc">&nbsp;        this.output = new ObjectOutputStream(clientSocket.getOutputStream());</b>
+<b class="nc">&nbsp;        this.input = new ObjectInputStream(clientSocket.getInputStream());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public abstract void run();
+&nbsp;
+&nbsp;    public abstract void close();
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return Returns a unique identifier for the client, such as the IP address or a username
+&nbsp;     */
+&nbsp;    public abstract String getIdentifier();
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Reads a SocketMessage from the client.
+&nbsp;     *
+&nbsp;     * @return the read SocketMessage, or null if the client has disconnected
+&nbsp;     */
+&nbsp;    protected SocketMessage read() throws SocketTimeoutException {
+&nbsp;        try {
+<b class="nc">&nbsp;            return (SocketMessage) input.readObject();</b>
+<b class="nc">&nbsp;        } catch (SocketTimeoutException e) {</b>
+<b class="nc">&nbsp;            throw e;</b>
+<b class="nc">&nbsp;        } catch (ClassNotFoundException | IOException e) {</b>
+<b class="nc">&nbsp;            if (e instanceof ClassNotFoundException) {</b>
+<b class="nc">&nbsp;                Logger.log.Error(&quot;Received unknown object from client: &quot; + clientSocket.getRemoteSocketAddress());</b>
+<b class="nc">&nbsp;            } else if (e.getMessage() == null) {</b>
+&nbsp;                // Received null message, client disconnected
+<b class="nc">&nbsp;                Logger.log.Warn(&quot;Client disconnected: &quot; + clientSocket.getRemoteSocketAddress());</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                Logger.log.Error(&quot;Unable to read message from client: &quot; + clientSocket.getRemoteSocketAddress() + &quot; &quot; + e.getMessage());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sends a SocketMessage to the client.
+&nbsp;     *
+&nbsp;     * @param message the SocketMessage to send
+&nbsp;     */
+&nbsp;    public void send(SocketMessage message) {
+&nbsp;        try {
+<b class="nc">&nbsp;            if (!clientSocket.isClosed()) {</b>
+<b class="nc">&nbsp;                output.writeObject(message);</b>
+<b class="nc">&nbsp;                output.flush();</b>
+<b class="nc">&nbsp;                output.reset();</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(&quot;Unable to send message to client: &quot; + clientSocket.getRemoteSocketAddress() + &quot; &quot; + e.getMessage());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

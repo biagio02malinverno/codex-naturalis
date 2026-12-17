@@ -1,0 +1,190 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TextUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: TextUI (it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TextUI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/24)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.GameUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.Transform;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.instances.FixedRatioPercentageTransform;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.instances.ScreenPercentageTransform;
+&nbsp;import javafx.geometry.VPos;
+&nbsp;import javafx.scene.canvas.Canvas;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;import javafx.scene.paint.Color;
+&nbsp;import javafx.scene.text.Font;
+&nbsp;import javafx.scene.text.FontPosture;
+&nbsp;import javafx.scene.text.FontWeight;
+&nbsp;import javafx.scene.text.TextAlignment;
+&nbsp;
+&nbsp;public class TextUI extends GameUI {
+<b class="nc">&nbsp;    private String fontType = &quot;Verdana&quot;;</b>
+<b class="nc">&nbsp;    private FontWeight fontWeight = FontWeight.NORMAL;</b>
+<b class="nc">&nbsp;    private Color fontColor = Color.WHITE;</b>
+&nbsp;    String text;
+&nbsp;
+&nbsp;    public TextUI(String text, Vector2 position, Vector2 size, Transform parentTransform) {
+<b class="nc">&nbsp;        super(new ScreenPercentageTransform(</b>
+&nbsp;                position,
+&nbsp;                size,
+&nbsp;                parentTransform
+&nbsp;        ));
+<b class="nc">&nbsp;        this.text = text;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setFontType(String fontType) {
+<b class="nc">&nbsp;        this.fontType = fontType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setFontWeight(FontWeight fontWeight) {
+<b class="nc">&nbsp;        this.fontWeight = fontWeight;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setFontColor(Color fontColor) {
+<b class="nc">&nbsp;        this.fontColor = fontColor;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void render(GraphicsContext gc) {
+<b class="nc">&nbsp;        gc.setTextAlign(TextAlignment.CENTER);</b>
+<b class="nc">&nbsp;        gc.setTextBaseline(VPos.CENTER);</b>
+<b class="nc">&nbsp;        gc.setFill(fontColor);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        Vector2 screenPosition = getTransform().getScreenPosition();</b>
+<b class="nc">&nbsp;        Vector2 screenSize = getTransform().getScreenSize();</b>
+<b class="nc">&nbsp;        float height = Math.min(screenSize.x, screenSize.y);</b>
+&nbsp;
+<b class="nc">&nbsp;        gc.setFill(Color.BLACK);</b>
+&nbsp;
+<b class="nc">&nbsp;        gc.setFont(Font.font(fontType, fontWeight, FontPosture.REGULAR, height * 2));</b>
+&nbsp;
+<b class="nc">&nbsp;        gc.fillText(text, screenPosition.x, screenPosition.y);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setInt(int i) {
+<b class="nc">&nbsp;        if (i &lt; 0 || i &gt; 99)</b>
+<b class="nc">&nbsp;            throw new RuntimeException(&quot;invalid value&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        StringBuilder s = new StringBuilder();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (i &lt; 10)</b>
+<b class="nc">&nbsp;            s.append(0);</b>
+&nbsp;
+<b class="nc">&nbsp;        s.append(i);</b>
+<b class="nc">&nbsp;        text = s.toString();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

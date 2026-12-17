@@ -1,0 +1,247 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ServersHub</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.network.server</a>
+</div>
+
+<h1>Coverage Summary for Class: ServersHub (it.polimi.ingsw.lb03.network.server)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ServersHub</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/43)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.network.server;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.MatchInfo;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toClient.MatchesListMessage;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.net.ServerSocket;
+&nbsp;import java.net.Socket;
+&nbsp;import java.net.SocketException;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.utils.NetworkInterfaceHelper.getLocalIpAddresses;
+&nbsp;
+&nbsp;/**
+&nbsp; * ServersHub handles the creation of GameServers and the management of their lifecycle.
+&nbsp; */
+&nbsp;public final class ServersHub extends MultiClientSocketServer&lt;ServersHubClientHandler&gt; {
+&nbsp;    private final int port;
+&nbsp;    private ServerSocket serverSocket;
+<b class="nc">&nbsp;    private final List&lt;GameServer&gt; gameServers = Collections.synchronizedList(new ArrayList&lt;&gt;());</b>
+&nbsp;
+<b class="nc">&nbsp;    public ServersHub(int port) {</b>
+<b class="nc">&nbsp;        this.port = port;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void main(String[] args) {
+<b class="nc">&nbsp;        ServersHub server = new ServersHub(8080);</b>
+<b class="nc">&nbsp;        server.start();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void run() {
+&nbsp;        try {
+<b class="nc">&nbsp;            serverSocket = new ServerSocket(port);</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+&nbsp;            // Probably port already in use
+<b class="nc">&nbsp;            Logger.log.Error(e.getMessage());</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        Logger.log.Info(&quot;ServersHub started on port &quot; + port);</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            Logger.log.Info(&quot;Local IP addresses: &quot; + getLocalIpAddresses());</b>
+<b class="nc">&nbsp;        } catch (SocketException e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(&quot;Couldn&#39;t get local IP addresses: &quot; + e.getMessage());</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        while (!serverSocket.isClosed() &amp;&amp; !Thread.currentThread().isInterrupted()) {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                Socket socket = serverSocket.accept();</b>
+&nbsp;                // `.getRemoteSocketAddress()` returns the address in the format `/address:port` so we remove the `/` at the start
+<b class="nc">&nbsp;                String name = socket.getRemoteSocketAddress().toString().substring(1);</b>
+<b class="nc">&nbsp;                Logger.log.Info(&quot;Client connected: &quot; + name);</b>
+&nbsp;
+<b class="nc">&nbsp;                ServersHubClientHandler handler = new ServersHubClientHandler(socket, this);</b>
+<b class="nc">&nbsp;                handler.setName(&quot;server_hub_client_&quot; + name);</b>
+<b class="nc">&nbsp;                handler.start();</b>
+&nbsp;
+&nbsp;                // Add the client to the list of connected clients
+<b class="nc">&nbsp;                clients.add(handler);</b>
+<b class="nc">&nbsp;            } catch (IOException e) {</b>
+&nbsp;                // Server socket closed
+<b class="nc">&nbsp;                Logger.log.Error(e.getMessage());</b>
+&nbsp;                break;
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        Logger.log.Warn(&quot;Shutting down.&quot;);</b>
+<b class="nc">&nbsp;        close();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public MatchInfo newGame(int maxPlayers, String ownerUsername) {
+<b class="nc">&nbsp;        GameServer gameServer = new GameServer(this, maxPlayers, ownerUsername);</b>
+<b class="nc">&nbsp;        gameServers.add(gameServer);</b>
+<b class="nc">&nbsp;        gameServer.start();</b>
+&nbsp;
+<b class="nc">&nbsp;        Logger.log.Info(&quot;New game server started at &quot; + gameServer.getServerSocket().getLocalSocketAddress());</b>
+&nbsp;
+<b class="nc">&nbsp;        return gameServer.getMatchInfo();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Broadcasts a MatchListMessage with the current games
+&nbsp;     */
+&nbsp;    public void sendMatchesListBroadcast() {
+<b class="nc">&nbsp;        broadcast(new MatchesListMessage(getMatches()));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return an array of matches available
+&nbsp;     */
+&nbsp;    public MatchInfo[] getMatches() {
+<b class="nc">&nbsp;        ArrayList&lt;MatchInfo&gt; matches = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;        // Add all the matches that are not full
+<b class="nc">&nbsp;        gameServers.stream()</b>
+<b class="nc">&nbsp;                .filter(gameServer -&gt; !gameServer.isGameFull())</b>
+<b class="nc">&nbsp;                .forEach(gameServer -&gt; matches.add(gameServer.getMatchInfo()));</b>
+&nbsp;
+<b class="nc">&nbsp;        return matches.toArray(MatchInfo[]::new);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void close() {
+&nbsp;        try {
+<b class="nc">&nbsp;            serverSocket.close();</b>
+<b class="nc">&nbsp;            clients.forEach(ServersHubClientHandler::close);</b>
+<b class="nc">&nbsp;            gameServers.forEach(GameServer::close);</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(e.getMessage());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void removeClient(ServersHubClientHandler client) {
+<b class="nc">&nbsp;        clients.remove(client);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Removes a game server from the list of game servers
+&nbsp;     * Used when there are no clients left in the game server
+&nbsp;     *
+&nbsp;     * @param gameServer the game server to remove
+&nbsp;     */
+&nbsp;    public void removeGameServer(GameServer gameServer) {
+<b class="nc">&nbsp;        gameServers.remove(gameServer);</b>
+&nbsp;        // Notify all the clients that a game hs been removed
+<b class="nc">&nbsp;        sendMatchesListBroadcast();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

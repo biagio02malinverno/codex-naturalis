@@ -1,0 +1,234 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > StatsContainer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: StatsContainer (it.polimi.ingsw.lb03.GUI.components.custom.utils)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">StatsContainer</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.utils;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.ImageViewUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.SlidingPanelUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.TextUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.PanelManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.Transform;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;import javafx.scene.text.FontWeight;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class StatsContainer {
+&nbsp;    SlidingPanelUI panel;
+<b class="nc">&nbsp;    private static final Image[] images = new Image[8];</b>
+&nbsp;
+<b class="nc">&nbsp;    GameItemsCollection items = new GameItemsCollection();</b>
+<b class="nc">&nbsp;    int points = 0;</b>
+&nbsp;
+<b class="nc">&nbsp;    private static final Vector2[] IMG_POSITIONS = {</b>
+&nbsp;            new Vector2(.24f, .545f),
+&nbsp;            new Vector2(.43f, .545f),
+&nbsp;            new Vector2(.62f, .545f),
+&nbsp;            new Vector2(.81f, .545f),
+&nbsp;            new Vector2(.24f, .615f),
+&nbsp;            new Vector2(.43f, .615f),
+&nbsp;            new Vector2(.62f, .615f),
+&nbsp;            new Vector2(.81f, .615f)
+&nbsp;    };
+&nbsp;
+&nbsp;    //75
+&nbsp;
+<b class="nc">&nbsp;    private static final Vector2 IMG_SIZE = new Vector2(.03f, .025f);</b>
+&nbsp;
+<b class="nc">&nbsp;    private static final Vector2[] TEXT_POSITIONS = {</b>
+&nbsp;            new Vector2(.315f, .545f),
+&nbsp;            new Vector2(.505f, .545f),
+&nbsp;            new Vector2(.695f, .545f),
+&nbsp;            new Vector2(.885f, .545f),
+&nbsp;            new Vector2(.315f, .615f),
+&nbsp;            new Vector2(.505f, .615f),
+&nbsp;            new Vector2(.695f, .615f),
+&nbsp;            new Vector2(.885f, .615f)
+&nbsp;
+&nbsp;    };
+&nbsp;
+<b class="nc">&nbsp;    private static final Vector2 TEXT_SIZE = new Vector2(.028f, .025f);</b>
+&nbsp;
+<b class="nc">&nbsp;    private List&lt;TextUI&gt; texts = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;    private List&lt;ImageViewUI&gt; imageViews = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;    public StatsContainer(SlidingPanelUI panel) {</b>
+<b class="nc">&nbsp;        this.panel = panel;</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().setStatsContainer(this);</b>
+<b class="nc">&nbsp;        initImages();</b>
+<b class="nc">&nbsp;        build();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void initImages() {
+<b class="nc">&nbsp;        images[0] = new Image(&quot;/resource_animal.png&quot;);</b>
+<b class="nc">&nbsp;        images[1] = new Image(&quot;/resource_fungi.png&quot;);</b>
+<b class="nc">&nbsp;        images[2] = new Image(&quot;/resource_insect.png&quot;);</b>
+<b class="nc">&nbsp;        images[3] = new Image(&quot;/resource_plant.png&quot;);</b>
+<b class="nc">&nbsp;        images[4] = new Image(&quot;/object_inkwell.png&quot;);</b>
+<b class="nc">&nbsp;        images[5] = new Image(&quot;/object_manuscript.png&quot;);</b>
+<b class="nc">&nbsp;        images[6] = new Image(&quot;/object_quill.png&quot;);</b>
+<b class="nc">&nbsp;        images[7] = new Image(&quot;/coin.png&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void render(GraphicsContext gc) {
+<b class="nc">&nbsp;        imageViews.forEach(i -&gt; i.render(gc));</b>
+<b class="nc">&nbsp;        texts.forEach(t -&gt; t.render(gc));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void build() {
+<b class="nc">&nbsp;        Transform panelTransform = panel.getTransform();</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; images.length; i++) {</b>
+<b class="nc">&nbsp;            imageViews.add(new ImageViewUI(</b>
+&nbsp;                    images[i],
+&nbsp;                    IMG_POSITIONS[i],
+&nbsp;                    IMG_SIZE,
+&nbsp;                    panelTransform
+&nbsp;            ));
+&nbsp;
+<b class="nc">&nbsp;            TextUI t = new TextUI(</b>
+&nbsp;                    &quot;00&quot;,
+&nbsp;                    TEXT_POSITIONS[i],
+&nbsp;                    TEXT_SIZE,
+&nbsp;                    panelTransform
+&nbsp;            );
+<b class="nc">&nbsp;            t.setFontWeight(FontWeight.BOLD);</b>
+<b class="nc">&nbsp;            texts.add(t);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        updateText();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void updateStats(GameItemsCollection items, int points) {
+<b class="nc">&nbsp;        this.items = items;</b>
+<b class="nc">&nbsp;        this.points = points;</b>
+<b class="nc">&nbsp;        updateText();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void updateText() {
+<b class="nc">&nbsp;        List&lt;Integer&gt; values = items.asList();</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; values.size(); i++) {</b>
+<b class="nc">&nbsp;            texts.get(i).setInt(values.get(i));</b>
+&nbsp;        }
+<b class="nc">&nbsp;        texts.get(7).setInt(points);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

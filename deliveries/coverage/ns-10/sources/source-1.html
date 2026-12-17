@@ -1,0 +1,134 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GamesScrollPane</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.javafx.gameSelectionMenu.games</a>
+</div>
+
+<h1>Coverage Summary for Class: GamesScrollPane (it.polimi.ingsw.lb03.GUI.components.javafx.gameSelectionMenu.games)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GamesScrollPane</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/11)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.javafx.gameSelectionMenu.games;
+&nbsp;
+&nbsp;import javafx.scene.Node;
+&nbsp;import javafx.scene.control.ScrollPane;
+&nbsp;
+&nbsp;public class GamesScrollPane extends ScrollPane {
+&nbsp;    private final ScrollingVBox vBox;
+&nbsp;
+&nbsp;    public GamesScrollPane() {
+<b class="nc">&nbsp;        super();</b>
+&nbsp;
+<b class="nc">&nbsp;        this.vBox = new ScrollingVBox(this);</b>
+<b class="nc">&nbsp;        vBox.setSpacing(10);</b>
+<b class="nc">&nbsp;        setContent(vBox);</b>
+<b class="nc">&nbsp;        setFitToWidth(true);</b>
+<b class="nc">&nbsp;        setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);</b>
+<b class="nc">&nbsp;        setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);</b>
+<b class="nc">&nbsp;        setMaxWidth(700);</b>
+<b class="nc">&nbsp;        setStyle(&quot;-fx-background: transparent; -fx-background-color: rgba(10,9,1,0.38); -fx-border-color: rgba(136,117,0,0.35); -fx-background-radius: 18; -fx-border-radius: 18&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void add(Node... nodes) {
+<b class="nc">&nbsp;        vBox.add(nodes);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void clear() {
+<b class="nc">&nbsp;        vBox.getChildren().clear();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Background</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: Background (it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Background</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/23)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.GameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.camera.Camera;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.ImageLoader;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.utils.Constants;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;
+&nbsp;public class Background extends GameObject {
+&nbsp;    private final Image backgroundImage;
+<b class="nc">&nbsp;    private final float tileSize = Constants.CARDS_CENTER_GAP_X * 2;</b>
+&nbsp;
+<b class="nc">&nbsp;    public Background(Image backgroundImage) {</b>
+<b class="nc">&nbsp;        this.backgroundImage = backgroundImage;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void render(GraphicsContext gc) {
+<b class="nc">&nbsp;        Camera cam = ScenesManager.getInstance().getActiveCamera();</b>
+&nbsp;
+<b class="nc">&nbsp;        float cameraWidth = cam.getViewWidth();</b>
+<b class="nc">&nbsp;        float screenAR = ScenesManager.getInstance().getSceneWidth() / ScenesManager.getInstance().getSceneHeight();</b>
+<b class="nc">&nbsp;        Vector2 cameraSize = new Vector2(cameraWidth, cameraWidth * screenAR);</b>
+<b class="nc">&nbsp;        Vector2 cameraPos = cam.getTransform().getWorldPosition();</b>
+&nbsp;
+<b class="nc">&nbsp;        Vector2 startingPos = Vector2.sub(cameraPos, cameraSize);</b>
+<b class="nc">&nbsp;        Vector2 endingPos = Vector2.add(cameraPos, cameraSize);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        float tiledX = (float) (Math.floor(startingPos.x / tileSize) - 1) * tileSize;</b>
+<b class="nc">&nbsp;        float tiledStartX = tiledX;</b>
+<b class="nc">&nbsp;        float tiledY = (float) Math.floor(startingPos.y / tileSize) * tileSize;</b>
+&nbsp;
+<b class="nc">&nbsp;        gc.setGlobalAlpha(0.13);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        Vector2 drawSize = cam.worldToScreenSize(new Vector2(tileSize, tileSize));</b>
+<b class="nc">&nbsp;        while (tiledY &lt; endingPos.y) {</b>
+<b class="nc">&nbsp;            while (tiledX &lt; endingPos.x) {</b>
+<b class="nc">&nbsp;                tiledX += tileSize;</b>
+&nbsp;
+<b class="nc">&nbsp;                Vector2 drawPos = Vector2.sub(cam.worldToScreenCoords(new Vector2(tiledX, tiledY)), drawSize.div(2));</b>
+&nbsp;
+<b class="nc">&nbsp;                gc.drawImage(</b>
+&nbsp;                        backgroundImage,
+&nbsp;                        drawPos.x,
+&nbsp;                        drawPos.y,
+&nbsp;                        drawSize.x,
+&nbsp;                        drawSize.y
+&nbsp;                );
+&nbsp;            }
+<b class="nc">&nbsp;            tiledX = tiledStartX;</b>
+<b class="nc">&nbsp;            tiledY += tileSize;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        gc.setGlobalAlpha(1);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

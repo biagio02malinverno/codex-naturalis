@@ -1,0 +1,176 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > StarterCardSelectionPopUp</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.javafx.gameScene</a>
+</div>
+
+<h1>Coverage Summary for Class: StarterCardSelectionPopUp (it.polimi.ingsw.lb03.GUI.components.javafx.gameScene)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">StarterCardSelectionPopUp</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.javafx.gameScene;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.javafx.PopUpPanel;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCardFace;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.StarterCard;
+&nbsp;import javafx.geometry.Insets;
+&nbsp;import javafx.geometry.Pos;
+&nbsp;import javafx.scene.control.Label;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;import javafx.scene.image.ImageView;
+&nbsp;import javafx.scene.layout.HBox;
+&nbsp;import javafx.scene.text.Font;
+&nbsp;import javafx.scene.text.FontWeight;
+&nbsp;
+&nbsp;public class StarterCardSelectionPopUp extends PopUpPanel {
+&nbsp;    public StarterCardSelectionPopUp(StarterCard starter) {
+<b class="nc">&nbsp;        super(600, 400, &quot;#1c1b1b&quot;, &quot;#564f4f&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        build(starter);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void build(StarterCard starter) {
+<b class="nc">&nbsp;        Image[] images = loadImages(starter);</b>
+&nbsp;
+<b class="nc">&nbsp;        getHeader().setPadding(new Insets(10));</b>
+<b class="nc">&nbsp;        Label headerText = new Label(&quot;Select a starter card face&quot;);</b>
+<b class="nc">&nbsp;        headerText.setStyle(&quot;-fx-text-fill: white&quot;);</b>
+<b class="nc">&nbsp;        headerText.setFont(Font.font(&quot;Verdana&quot;, FontWeight.BOLD, 25));</b>
+<b class="nc">&nbsp;        getHeader().getChildren().add(headerText);</b>
+&nbsp;
+<b class="nc">&nbsp;        HBox hbox = new HBox();</b>
+<b class="nc">&nbsp;        hbox.setSpacing(20);</b>
+<b class="nc">&nbsp;        hbox.setAlignment(Pos.CENTER);</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageView objImage1 = new ImageView(images[0]);</b>
+&nbsp;
+<b class="nc">&nbsp;        objImage1.setFitWidth(250);</b>
+<b class="nc">&nbsp;        objImage1.setFitHeight(250 * images[0].getHeight() / images[0].getWidth());</b>
+&nbsp;
+<b class="nc">&nbsp;        objImage1.setOnMouseClicked(e -&gt; onClick(starter, starter.getFrontside()));</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageView objImage2 = new ImageView(images[1]);</b>
+&nbsp;
+<b class="nc">&nbsp;        objImage2.setFitWidth(250);</b>
+<b class="nc">&nbsp;        objImage2.setFitHeight(250 * images[1].getHeight() / images[1].getWidth());</b>
+<b class="nc">&nbsp;        objImage2.setOnMouseClicked(e -&gt; onClick(starter, starter.getBackside()));</b>
+&nbsp;
+<b class="nc">&nbsp;        hbox.getChildren().addAll(objImage1, objImage2);</b>
+<b class="nc">&nbsp;        getBody().getChildren().add(hbox);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void onClick(StarterCard starter, PlayableCardFace selectedFace) {
+<b class="nc">&nbsp;        Store.getAudio().playButtonPressedSound();</b>
+<b class="nc">&nbsp;        starter.setActiveFace(selectedFace);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(new CardGameObject(starter));</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.getController().sendPlacedCardMessage(selectedFace, Vector2.zero);</b>
+<b class="nc">&nbsp;        close();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Image[] loadImages(StarterCard card) {
+<b class="nc">&nbsp;        Image[] images = new Image[2];</b>
+<b class="nc">&nbsp;        images[0] = new Image(card.getFrontImagePath());</b>
+<b class="nc">&nbsp;        images[1] = new Image(card.getBackImagePath());</b>
+<b class="nc">&nbsp;        return images;</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

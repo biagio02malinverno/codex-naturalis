@@ -1,0 +1,167 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Main</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03</a>
+</div>
+
+<h1>Coverage Summary for Class: Main (it.polimi.ingsw.lb03)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Main</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.CLI.CLI;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.network.server.ServersHub;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.util.Arrays;
+&nbsp;
+&nbsp;/**
+&nbsp; * This class is the entry point of the application.
+&nbsp; * It is used to launch the JavaFX application.
+&nbsp; * &lt;p&gt;
+&nbsp; * For some reason we cannot run the JavaFX application from the main method of the HelloApplication class itself.
+&nbsp; *
+&nbsp; * @see &lt;a href=&quot;https://stackoverflow.com/a/58498686/12661017&quot;&gt;Stackoverflow&lt;/a&gt;
+&nbsp; */
+<b class="nc">&nbsp;public class Main {</b>
+&nbsp;    public static void main(final String[] args) {
+<b class="nc">&nbsp;        Logger.log.setLogLevel(Logger.LogLevel.DEBUG);</b>
+&nbsp;
+<b class="nc">&nbsp;        boolean isServer = Arrays.asList(args).contains(&quot;--server&quot;);</b>
+<b class="nc">&nbsp;        boolean isCli = Arrays.asList(args).contains(&quot;--cli&quot;);</b>
+<b class="nc">&nbsp;        boolean isGoofy = Arrays.asList(args).contains(&quot;--goofy&quot;);</b>
+<b class="nc">&nbsp;        Store.setGoofy(isGoofy);</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.setServerUrl(getServerUrl(args));</b>
+<b class="nc">&nbsp;        if (isServer) {</b>
+&nbsp;            // Run the server
+<b class="nc">&nbsp;            ServersHub.main(args);</b>
+<b class="nc">&nbsp;        } else if (isCli) {</b>
+<b class="nc">&nbsp;            Logger.log.setLogLevel(Logger.LogLevel.ERROR);</b>
+<b class="nc">&nbsp;            CLI.main(args);</b>
+&nbsp;            // Run the CLI application
+&nbsp;        } else {
+&nbsp;            // Run the GUI application
+<b class="nc">&nbsp;            Application.main(args);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public static String getServerUrl(String[] args) {
+<b class="nc">&nbsp;        String url = &quot;localhost&quot;; // default port</b>
+<b class="nc">&nbsp;        for (String arg : args) {</b>
+<b class="nc">&nbsp;            if (arg.startsWith(&quot;--server-url=&quot;)) {</b>
+<b class="nc">&nbsp;                url = arg.split(&quot;=&quot;)[1];</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return url;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlayableCardFace</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models.cards.playable</a>
+</div>
+
+<h1>Coverage Summary for Class: PlayableCardFace (it.polimi.ingsw.lb03.models.cards.playable)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlayableCardFace</td>
+<td class="coverageStat">
+  <span class="percent">
+    69,2%
+  </span>
+  <span class="absValue">
+    (9/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    10,5%
+  </span>
+  <span class="absValue">
+    (2/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    48,8%
+  </span>
+  <span class="absValue">
+    (21/43)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PlayableCardFace$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    64,3%
+  </span>
+  <span class="absValue">
+    (9/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    10,5%
+  </span>
+  <span class="absValue">
+    (2/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    47,7%
+  </span>
+  <span class="absValue">
+    (21/44)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models.cards.playable;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.models.Board;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.CardItem;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.corners.CardCorner;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.corners.CardCorners;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;import java.util.List;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.CLI.CLIUtil.*;
+&nbsp;
+&nbsp;public abstract class PlayableCardFace implements Serializable {
+&nbsp;    private final String imagePath;
+&nbsp;    private final CardItem resourceType;
+&nbsp;    CardCorners corners;
+&nbsp;
+<b class="fc">&nbsp;    public PlayableCardFace(CardItem resourceType, CardCorners corners, String imagePath) {</b>
+&nbsp;        // StarterCards can have null resourceType
+<b class="pc">&nbsp;        if (resourceType != null &amp;&amp; !resourceType.isResource()) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;The resource type must be a resource&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.corners = corners;</b>
+<b class="fc">&nbsp;        this.imagePath = imagePath;</b>
+<b class="fc">&nbsp;        this.resourceType = resourceType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return GameItemsCollection containing the items of the card
+&nbsp;     */
+&nbsp;    public abstract GameItemsCollection getItems();
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return the image path of the card
+&nbsp;     */
+&nbsp;    public String getImagePath() {
+<b class="nc">&nbsp;        return imagePath;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return the resources of the card, the animals, plants, fungi or insects that the card contains (if any) from the corners
+&nbsp;     */
+&nbsp;    protected GameItemsCollection getItemsFromCorners() {
+<b class="fc">&nbsp;        GameItemsCollection resources = new GameItemsCollection();</b>
+<b class="fc">&nbsp;        corners.forEach(r -&gt; resources.add(r.getItem()));</b>
+<b class="fc">&nbsp;        return resources;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the current board stats satisfy the requirements of this card
+&nbsp;     * Requirements are set only in GoldCards
+&nbsp;     *
+&nbsp;     * @param boardStats the current board stats
+&nbsp;     * @return true if the requirements are satisfied, false otherwise
+&nbsp;     */
+&nbsp;    public boolean areRequirementsSatisfied(GameItemsCollection boardStats) {
+<b class="fc">&nbsp;        return true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the resources required to play this card
+&nbsp;     * This is only used if the card has requirements
+&nbsp;     *
+&nbsp;     * @return GameItemsCollection containing the resources required to play this card
+&nbsp;     */
+&nbsp;    public GameItemsCollection getRequiredResources() {
+&nbsp;        // No requirements by default
+<b class="nc">&nbsp;        return new GameItemsCollection();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the points that the player will get when playing this card
+&nbsp;     * This is only used if the card doesn&#39;t have any points condition
+&nbsp;     *
+&nbsp;     * @param board the board to evaluate the points condition (if present)
+&nbsp;     * @return the number of points to assign to the player
+&nbsp;     */
+&nbsp;    public int getPoints(Board board) {
+<b class="fc">&nbsp;        return 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the coordinates where the player can place a card based on the state of corners,
+&nbsp;     * if a corner is hidden we can not place a card nearby
+&nbsp;     *
+&nbsp;     * @return List containing the coordinates where the player can place a card
+&nbsp;     */
+&nbsp;    public List&lt;Vector2&gt; getValidPlacementsPositions(Vector2 cardPosition) {
+<b class="fc">&nbsp;        return corners.getCornerPositions(c -&gt; !c.isHidden()).stream()</b>
+<b class="fc">&nbsp;                .map(v -&gt; Vector2.add(cardPosition, v))</b>
+<b class="fc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public static List&lt;Vector2&gt; getAllCornersPositions(Vector2 cardPosition) {
+<b class="fc">&nbsp;        return CardCorners.getCornerPositions().stream()</b>
+<b class="fc">&nbsp;                .map(v -&gt; Vector2.add(cardPosition, v))</b>
+<b class="fc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the coordinates where the player can not place a card based on the state of corners, if a corner is hidden we can not place a card nearby
+&nbsp;     * This is the opposite of getValidPlacementsCoordinates
+&nbsp;     *
+&nbsp;     * @param cardPosition the position of the card on the board
+&nbsp;     * @return List containing the coordinates where the player can not place a card
+&nbsp;     */
+&nbsp;    public List&lt;Vector2&gt; getInvalidPlacementCoordinates(Vector2 cardPosition) {
+<b class="fc">&nbsp;        return corners.getCornerPositions(CardCorner::isHidden).stream()</b>
+<b class="fc">&nbsp;                .map(v -&gt; Vector2.add(cardPosition, v))</b>
+<b class="fc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public CardCorner getCornerByIndex(int index) {
+<b class="fc">&nbsp;        return corners.asList().get(index);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public CardItem getResourceType() {
+<b class="fc">&nbsp;        return resourceType;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public String[] getCornersAsEmojis() {
+<b class="nc">&nbsp;        String[] emojis = new String[4];</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; 4; i++) {</b>
+<b class="nc">&nbsp;            if (this.getCornerByIndex(i).isHidden()) {</b>
+<b class="nc">&nbsp;                emojis[i] = HIDDEN_CORNER_EMOJI;</b>
+<b class="nc">&nbsp;            } else if (this.getCornerByIndex(i).getItem() == null) {</b>
+<b class="nc">&nbsp;                emojis[i] = &quot; &quot;;</b>
+<b class="nc">&nbsp;            } else emojis[i] = switch (this.getCornerByIndex(i).getItem()) {</b>
+<b class="nc">&nbsp;                case FUNGI -&gt; FUNGI_EMOJI;</b>
+<b class="nc">&nbsp;                case INSECT -&gt; INSECT_EMOJI;</b>
+<b class="nc">&nbsp;                case PLANT -&gt; PLANT_EMOJI;</b>
+<b class="nc">&nbsp;                case ANIMAL -&gt; ANIMAL_EMOJI;</b>
+<b class="nc">&nbsp;                case QUILL -&gt; QUILL_EMOJI;</b>
+<b class="nc">&nbsp;                case INKWELL -&gt; INKWELL_EMOJI;</b>
+<b class="nc">&nbsp;                case MANUSCRIPT -&gt; MANUSCRIPT_EMOJI;</b>
+&nbsp;            };
+&nbsp;        }
+<b class="nc">&nbsp;        return emojis;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getCardColor() {
+&nbsp;        String color;
+<b class="nc">&nbsp;        if (resourceType == null) {</b>
+&nbsp;            // Starter Cards can have null resourceType
+<b class="nc">&nbsp;            color = RESET_COLOR;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            color = resourceType.getColor();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return color;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

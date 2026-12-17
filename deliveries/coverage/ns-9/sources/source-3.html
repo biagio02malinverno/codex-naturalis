@@ -1,0 +1,206 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DrawableCardUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: DrawableCardUI (it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DrawableCardUI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GUIController;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GameState;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.GameUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.*;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.SecondOrderDifferentialSolver;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.instances.FixedRatioTransform;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import javafx.scene.input.MouseButton;
+&nbsp;import javafx.scene.input.MouseEvent;
+&nbsp;
+&nbsp;public class DrawableCardUI extends GameUI {
+<b class="nc">&nbsp;    private boolean isDragging = false;</b>
+<b class="nc">&nbsp;    private boolean hasReleased = false;</b>
+&nbsp;    private CardGameObject card;
+&nbsp;    private SecondOrderDifferentialSolver dynamics;
+&nbsp;
+&nbsp;    public DrawableCardUI(CardGameObject card, Vector2 position, Vector2 size) {
+<b class="nc">&nbsp;        super(new FixedRatioTransform(</b>
+&nbsp;                position,
+&nbsp;                size,
+<b class="nc">&nbsp;                card.getTransform().getAspectRatio()</b>
+&nbsp;        ));
+&nbsp;
+<b class="nc">&nbsp;        this.card = card;</b>
+<b class="nc">&nbsp;        setSprite(card.getSprite());</b>
+&nbsp;
+<b class="nc">&nbsp;        TimeManager.getInstance().doLater(() -&gt; {</b>
+<b class="nc">&nbsp;            InputManager.getInstance().addMouseListener(this);</b>
+<b class="nc">&nbsp;            TimeManager.getInstance().addUpdater(this);</b>
+&nbsp;        });
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public CardGameObject getCard() {
+<b class="nc">&nbsp;        return card;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onMousePressed(MouseEvent mouseEvent) {
+<b class="nc">&nbsp;        if (mouseEvent.getButton() == MouseButton.PRIMARY)</b>
+<b class="nc">&nbsp;            handleLeftMouseClick();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private void handleLeftMouseClick() {
+<b class="nc">&nbsp;        if (!isDragging)</b>
+<b class="nc">&nbsp;            handleDragStart();</b>
+&nbsp;        else
+<b class="nc">&nbsp;            hasReleased = true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDragStart() {
+<b class="nc">&nbsp;        if (Store.getGameState() != GameState.DRAWING || PanelManager.getInstance().isDragging())</b>
+&nbsp;            return;
+&nbsp;
+<b class="nc">&nbsp;        isDragging = true;</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().renderAsLast(this);</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().handleDragStart(this);</b>
+&nbsp;
+<b class="nc">&nbsp;        dynamics = new SecondOrderDifferentialSolver(1f, .6f, 1f, getTransform().getScreenPosition());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void update() {
+<b class="nc">&nbsp;        if (hasReleased) {</b>
+<b class="nc">&nbsp;            handleDragRelease();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (isDragging) {</b>
+<b class="nc">&nbsp;            PanelManager.getInstance().checkHovering();</b>
+<b class="nc">&nbsp;            followMouse();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDragRelease() {
+<b class="nc">&nbsp;        isDragging = false;</b>
+<b class="nc">&nbsp;        hasReleased = false;</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().handleDragEnd();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private void followMouse() {
+<b class="nc">&nbsp;        Vector2 target = InputManager.getInstance().getMousePositionThisFrame();</b>
+<b class="nc">&nbsp;        getTransform().position = dynamics.solve(TimeManager.getInstance().getDeltaTime(), target);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

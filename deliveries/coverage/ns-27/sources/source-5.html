@@ -1,0 +1,199 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ServersHubClientHandler</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.network.server</a>
+</div>
+
+<h1>Coverage Summary for Class: ServersHubClientHandler (it.polimi.ingsw.lb03.network.server)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ServersHubClientHandler</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/24)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.network.server;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.MatchInfo;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessageType;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toClient.GameCreatedMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toClient.MatchesListMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toServerHub.NewGameMessage;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.net.Socket;
+&nbsp;import java.net.SocketTimeoutException;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;public final class ServersHubClientHandler extends SocketClientHandler {
+&nbsp;    private final ServersHub serversHub;
+&nbsp;
+&nbsp;    public ServersHubClientHandler(Socket clientSocket, ServersHub serversHub) throws IOException {
+<b class="nc">&nbsp;        super(clientSocket);</b>
+&nbsp;
+<b class="nc">&nbsp;        this.serversHub = serversHub;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void run() {
+<b class="nc">&nbsp;        sendMatchesList();</b>
+&nbsp;
+<b class="nc">&nbsp;        while (!Thread.currentThread().isInterrupted()) {</b>
+<b class="nc">&nbsp;            SocketMessage message = null;</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                message = read();</b>
+<b class="nc">&nbsp;            } catch (SocketTimeoutException ignored) {</b>
+&nbsp;                // We don&#39;t care about timeouts
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if (message == null) {</b>
+&nbsp;                break;
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            handleMessage(message);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        this.close();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleMessage(SocketMessage message) {
+<b class="nc">&nbsp;        if (Objects.requireNonNull(message.getType()) == SocketMessageType.NEW_GAME) {</b>
+<b class="nc">&nbsp;            NewGameMessage ngm = (NewGameMessage) message;</b>
+<b class="nc">&nbsp;            MatchInfo matchInfo = serversHub.newGame(ngm.getMaxPlayers(), ngm.getOwnerUsername());</b>
+&nbsp;            // Notify the owner of the match that the game has been created
+<b class="nc">&nbsp;            send(new GameCreatedMessage(matchInfo));</b>
+&nbsp;            // Notify all clients of the new match created (except the owner)
+<b class="nc">&nbsp;            serversHub.sendToMany(new MatchesListMessage(serversHub.getMatches()), this);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            Logger.log.Error(&quot;Unknown message type: &quot; + message.getType());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sends the list of matches to the client
+&nbsp;     */
+&nbsp;    private void sendMatchesList() {
+<b class="nc">&nbsp;        send(new MatchesListMessage(serversHub.getMatches()));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void close() {
+&nbsp;        try {
+<b class="nc">&nbsp;            clientSocket.close();</b>
+<b class="nc">&nbsp;            Logger.log.Info(&quot;Client connection closed &quot; + getIdentifier());</b>
+<b class="nc">&nbsp;            serversHub.removeClient(this);</b>
+<b class="nc">&nbsp;            Thread.currentThread().interrupt();</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(&quot;Unable to close client socket: &quot; + getIdentifier() + &quot; &quot; + e.getMessage());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String getIdentifier() {
+<b class="nc">&nbsp;        return clientSocket.getRemoteSocketAddress().toString();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,229 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Audio</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.sounds</a>
+</div>
+
+<h1>Coverage Summary for Class: Audio (it.polimi.ingsw.lb03.sounds)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Audio</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/44)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.sounds;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;import javafx.scene.media.Media;
+&nbsp;import javafx.scene.media.MediaPlayer;
+&nbsp;
+&nbsp;public class Audio {
+<b class="nc">&nbsp;    private boolean enabled = true;</b>
+&nbsp;
+&nbsp;    MediaPlayer musicClip;
+&nbsp;    MediaPlayer cardPlacedClip;
+&nbsp;    MediaPlayer cardDealtClip;
+&nbsp;    MediaPlayer buttonPressedClip;
+&nbsp;    MediaPlayer victoryClip;
+&nbsp;    MediaPlayer animalClip;
+&nbsp;    MediaPlayer plantClip;
+&nbsp;
+&nbsp;    public void setEnabled(boolean enabled) {
+<b class="nc">&nbsp;        this.enabled = enabled;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (enabled)</b>
+<b class="nc">&nbsp;            playMusic();</b>
+&nbsp;        else
+<b class="nc">&nbsp;            stopMusic();</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public Audio() {</b>
+&nbsp;        try {
+&nbsp;            // Music
+<b class="nc">&nbsp;            Media sound = new Media(getClass().getResource(&quot;/medieval-tavern-3.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            musicClip = new MediaPlayer(sound);</b>
+<b class="nc">&nbsp;            musicClip.volumeProperty().set(0.3);</b>
+&nbsp;
+&nbsp;            // Sound FXs
+<b class="nc">&nbsp;            Media cardPlacedFile = new Media(getClass().getResource(&quot;/item collect magic 2.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            cardPlacedClip = new MediaPlayer(cardPlacedFile);</b>
+<b class="nc">&nbsp;            cardPlacedClip.setOnEndOfMedia(cardPlacedClip::stop);</b>
+&nbsp;
+<b class="nc">&nbsp;            Media cardDealtFile = new Media(getClass().getResource(&quot;/card deal single 2.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            cardDealtClip = new MediaPlayer(cardDealtFile);</b>
+<b class="nc">&nbsp;            cardDealtClip.setOnEndOfMedia(cardDealtClip::stop);</b>
+&nbsp;
+<b class="nc">&nbsp;            Media buttonPressedFile = new Media(getClass().getResource(&quot;/button light metallic 2.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            buttonPressedClip = new MediaPlayer(buttonPressedFile);</b>
+<b class="nc">&nbsp;            buttonPressedClip.setOnEndOfMedia(buttonPressedClip::stop);</b>
+&nbsp;
+<b class="nc">&nbsp;            Media victoryFile = new Media(getClass().getResource(&quot;/fairy dust accent 2.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            victoryClip = new MediaPlayer(victoryFile);</b>
+<b class="nc">&nbsp;            victoryClip.setOnEndOfMedia(victoryClip::stop);</b>
+&nbsp;
+&nbsp;            // Card placements
+<b class="nc">&nbsp;            Media animalFile = new Media(getClass().getResource(&quot;/animal-card-placement.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            animalClip = new MediaPlayer(animalFile);</b>
+<b class="nc">&nbsp;            animalClip.setOnEndOfMedia(animalClip::stop);</b>
+&nbsp;
+<b class="nc">&nbsp;            Media plantFile = new Media(getClass().getResource(&quot;/plant-card-placement.wav&quot;).toExternalForm());</b>
+<b class="nc">&nbsp;            plantClip = new MediaPlayer(plantFile);</b>
+<b class="nc">&nbsp;            plantClip.setOnEndOfMedia(plantClip::stop);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        } catch (Exception e) {</b>
+<b class="nc">&nbsp;            Logger.log.Error(e.getMessage());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playMusic() {
+<b class="nc">&nbsp;        this.musicClip.play();</b>
+<b class="nc">&nbsp;        this.musicClip.autoPlayProperty().set(true);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void stopMusic() {
+<b class="nc">&nbsp;        this.musicClip.stop();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // Sound FX do not need a stop method, as they stop automatically, while music keeps on playing
+&nbsp;
+&nbsp;    public void playItemCollectedSound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.cardPlacedClip.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playCardDealtSound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.cardDealtClip.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playButtonPressedSound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.buttonPressedClip.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playAnimalSound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.animalClip.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playPlantSound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.plantClip.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void playVictorySound() {
+<b class="nc">&nbsp;        if (!enabled)</b>
+&nbsp;            return;
+<b class="nc">&nbsp;        this.victoryClip.play();</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

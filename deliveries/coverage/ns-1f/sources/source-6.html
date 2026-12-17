@@ -1,0 +1,235 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PlayableGoldCardFrontside</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models.cards.playable</a>
+</div>
+
+<h1>Coverage Summary for Class: PlayableGoldCardFrontside (it.polimi.ingsw.lb03.models.cards.playable)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PlayableGoldCardFrontside</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    55,6%
+  </span>
+  <span class="absValue">
+    (5/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (3/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57,1%
+  </span>
+  <span class="absValue">
+    (12/21)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models.cards.playable;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.Board;
+&nbsp;import it.polimi.ingsw.lb03.models.GameItemsCollection;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.CardItem;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.conditions.CardPointsCondition;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.conditions.PointConditionType;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.corners.CardCorners;
+&nbsp;
+&nbsp;public final class PlayableGoldCardFrontside extends PlayableCardFrontside {
+&nbsp;    /**
+&nbsp;     * The resources required to play this card
+&nbsp;     * This is a GameStatsCollection where only the resources are set
+&nbsp;     */
+&nbsp;    private final GameItemsCollection requiredResources;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The points that the player will get when playing this card
+&nbsp;     * If a condition is present, this value will be multiplied by the condition result
+&nbsp;     */
+&nbsp;    private final int points;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The points condition for this card
+&nbsp;     */
+&nbsp;    private final CardPointsCondition pointsCondition;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor to create a PlayableGoldCardFrontside for a ResourceCard which also gives points
+&nbsp;     *
+&nbsp;     * @param corners   the corners of the card
+&nbsp;     * @param imagePath the path to the image of the card
+&nbsp;     * @param points    the points that the player will get when playing this card
+&nbsp;     */
+&nbsp;    public PlayableGoldCardFrontside(CardItem resourceType, CardCorners corners, String imagePath, int points) {
+<b class="fc">&nbsp;        super(resourceType, corners, imagePath);</b>
+<b class="fc">&nbsp;        this.points = points;</b>
+<b class="fc">&nbsp;        this.requiredResources = null;</b>
+<b class="fc">&nbsp;        this.pointsCondition = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor to create a PlayableGoldCardFrontside that matches the requirements of a GoldCard without points condition
+&nbsp;     *
+&nbsp;     * @param corners           the corners of the card
+&nbsp;     * @param imagePath         the path to the image of the card
+&nbsp;     * @param requiredResources the resources required to play this card
+&nbsp;     * @param points            the points that the player will get when playing this card
+&nbsp;     */
+&nbsp;    public PlayableGoldCardFrontside(CardItem resourceType, CardCorners corners, String imagePath, int points, GameItemsCollection requiredResources) {
+<b class="fc">&nbsp;        super(resourceType, corners, imagePath);</b>
+<b class="fc">&nbsp;        this.requiredResources = requiredResources;</b>
+<b class="fc">&nbsp;        this.points = points;</b>
+<b class="fc">&nbsp;        this.pointsCondition = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor to create a PlayableGoldCardFrontside that matches the requirements of a GoldCard with points condition
+&nbsp;     *
+&nbsp;     * @param corners           the corners of the card
+&nbsp;     * @param imagePath         the path to the image of the card
+&nbsp;     * @param requiredResources the resources required to play this card
+&nbsp;     * @param points            the points that the player will get, considering the points condition
+&nbsp;     * @param pointsCondition   the points condition for this card
+&nbsp;     */
+&nbsp;    public PlayableGoldCardFrontside(CardItem resourceType, CardCorners corners, String imagePath, int points, GameItemsCollection requiredResources, CardPointsCondition pointsCondition) {
+<b class="nc">&nbsp;        super(resourceType, corners, imagePath);</b>
+<b class="nc">&nbsp;        this.requiredResources = requiredResources;</b>
+<b class="nc">&nbsp;        this.points = points;</b>
+<b class="nc">&nbsp;        this.pointsCondition = pointsCondition;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the current board stats satisfy the requirements of this card
+&nbsp;     *
+&nbsp;     * @param boardStats the current board stats
+&nbsp;     * @return true if the requirements are satisfied, false otherwise
+&nbsp;     */
+&nbsp;    public boolean areRequirementsSatisfied(GameItemsCollection boardStats) {
+<b class="fc">&nbsp;        if (requiredResources == null) return true;</b>
+<b class="fc">&nbsp;        return boardStats.containsResources(requiredResources);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the points that the player will get when playing this card
+&nbsp;     *
+&nbsp;     * @param board the board to evaluate the points condition (if present)
+&nbsp;     * @return the number of points to assign to the player
+&nbsp;     */
+&nbsp;    public int getPoints(Board board) {
+<b class="pc">&nbsp;        return pointsCondition != null ? pointsCondition.evaluate(board, this.points) : this.points;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the points on the card, not the points that the player will get
+&nbsp;     */
+&nbsp;    public int getCardPoints() {
+<b class="nc">&nbsp;        return this.points;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public GameItemsCollection getRequiredResources() {
+<b class="fc">&nbsp;        return requiredResources;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public PointConditionType getConditionAsType() {
+<b class="nc">&nbsp;        if (pointsCondition == null) {</b>
+<b class="nc">&nbsp;            return PointConditionType.NO_COND;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return pointsCondition.getConditionType();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean isGold() {
+<b class="nc">&nbsp;        return true;</b>
+&nbsp;        //return requiredResources != null;
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

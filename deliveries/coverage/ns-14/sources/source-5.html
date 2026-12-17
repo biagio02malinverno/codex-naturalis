@@ -1,0 +1,264 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TimeManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.gameManagers</a>
+</div>
+
+<h1>Coverage Summary for Class: TimeManager (it.polimi.ingsw.lb03.GUI.gameManagers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TimeManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/32)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.gameManagers;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.GameEntity;
+&nbsp;import javafx.animation.Animation;
+&nbsp;import javafx.animation.KeyFrame;
+&nbsp;import javafx.animation.Timeline;
+&nbsp;import javafx.util.Duration;
+&nbsp;
+&nbsp;import java.util.ArrayDeque;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Queue;
+&nbsp;import java.util.function.Consumer;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * class for managing game loop and update methods
+&nbsp; **/
+<b class="nc">&nbsp;public final class TimeManager {</b>
+&nbsp;    private static TimeManager instance;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * desired frames per second
+&nbsp;     **/
+<b class="nc">&nbsp;    public final float targetFPS = 60f;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * time in nanoseconds since last update
+&nbsp;     **/
+&nbsp;    private long lastNanoTime;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * time passed between last update and this update
+&nbsp;     **/
+&nbsp;    private float deltaTime;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * game entities that need to be updated should appear in this list
+&nbsp;     **/
+<b class="nc">&nbsp;    private final List&lt;GameEntity&gt; updaters = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * true if game loop is running
+&nbsp;     **/
+<b class="nc">&nbsp;    private boolean isRunning = true;</b>
+&nbsp;
+<b class="nc">&nbsp;    private final Queue&lt;Runnable&gt; thingsToDo = new ArrayDeque&lt;&gt;();</b>
+&nbsp;
+&nbsp;    public static TimeManager getInstance() {
+<b class="nc">&nbsp;        if (instance == null)</b>
+<b class="nc">&nbsp;            instance = new TimeManager();</b>
+<b class="nc">&nbsp;        return instance;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * starts the game loop, should be called before initializing the scene
+&nbsp;     **/
+&nbsp;    public void startGameLoop() {
+<b class="nc">&nbsp;        Timeline gameLoop = new Timeline(new KeyFrame(Duration.millis(1000f / targetFPS), e -&gt; update()));</b>
+<b class="nc">&nbsp;        gameLoop.setCycleCount(Animation.INDEFINITE);</b>
+<b class="nc">&nbsp;        gameLoop.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void stopGameLoop() {
+<b class="nc">&nbsp;        isRunning = false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void resumeGameLoop() {
+<b class="nc">&nbsp;        isRunning = true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void computeDeltaTime() {
+<b class="nc">&nbsp;        long time = System.nanoTime();</b>
+<b class="nc">&nbsp;        deltaTime = (time - lastNanoTime) / (float) Math.pow(10, 9);</b>
+<b class="nc">&nbsp;        if (lastNanoTime == 0)</b>
+<b class="nc">&nbsp;            deltaTime = 0;</b>
+<b class="nc">&nbsp;        lastNanoTime = time;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * update is called once per frame while running.
+&nbsp;     * it&#39;s used to update inputs, game entities and the scene
+&nbsp;     **/
+&nbsp;    private synchronized void update() {
+<b class="nc">&nbsp;        if (!isRunning)</b>
+&nbsp;            return;
+&nbsp;
+&nbsp;        // calculate delta time
+<b class="nc">&nbsp;        computeDeltaTime();</b>
+&nbsp;
+<b class="nc">&nbsp;        InputManager.getInstance().updateMousePosition();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (deltaTime &lt; 10f)</b>
+<b class="nc">&nbsp;            notifyUpdaters();</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        while (!thingsToDo.isEmpty())</b>
+<b class="nc">&nbsp;            thingsToDo.poll().run();</b>
+&nbsp;
+&nbsp;        // render the scene
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().render();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public float getDeltaTime() {
+<b class="nc">&nbsp;        return deltaTime;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * adds a game entity to the updaters list
+&nbsp;     *
+&nbsp;     * @param updater game entity that need to be updated
+&nbsp;     **/
+&nbsp;    public void addUpdater(GameEntity updater) {
+<b class="nc">&nbsp;        updaters.add(updater);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * removes a game entity to the updaters list
+&nbsp;     *
+&nbsp;     * @param updater game entity that no longer needs to be updated
+&nbsp;     **/
+&nbsp;    public void removeUpdater(GameEntity updater) {
+<b class="nc">&nbsp;        updaters.remove(updater);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void doLater(Runnable runnable) {
+<b class="nc">&nbsp;        thingsToDo.add(runnable);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * once per frame calls the update method for each updater stored
+&nbsp;     **/
+&nbsp;    private void notifyUpdaters() {
+<b class="nc">&nbsp;        updaters.forEach(GameEntity::update);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * clears updater list
+&nbsp;     **/
+&nbsp;    public void clearUpdaters() {
+<b class="nc">&nbsp;        updaters.clear();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

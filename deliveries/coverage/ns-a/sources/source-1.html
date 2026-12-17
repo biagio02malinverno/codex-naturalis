@@ -1,0 +1,225 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DrawableCardContainer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: DrawableCardContainer (it.polimi.ingsw.lb03.GUI.components.custom.utils)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DrawableCardContainer</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.utils;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.DrawableCardUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.SlidingPanelUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.PanelManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.instances.ScreenPercentageTransform;
+&nbsp;import it.polimi.ingsw.lb03.GUI.scenes.CustomScene;
+&nbsp;import it.polimi.ingsw.lb03.utils.Constants;
+&nbsp;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;public class DrawableCardContainer {
+<b class="nc">&nbsp;    private static final Vector2[] DRAWABLE_CARDS_POSITIONS = {</b>
+&nbsp;            new Vector2(.38f, .09f),
+&nbsp;            new Vector2(.38f, .23f),
+&nbsp;            new Vector2(.38f, .37f),
+&nbsp;            new Vector2(.77f, .09f),
+&nbsp;            new Vector2(.77f, .23f),
+&nbsp;            new Vector2(.77f, .37f)
+&nbsp;    };
+<b class="nc">&nbsp;    private static final Vector2 PANEL_CARD_SIZE = new Vector2(.18f, .06f);</b>
+&nbsp;
+&nbsp;    SlidingPanelUI panel;
+<b class="nc">&nbsp;    private final DrawableCardUI[] drawableCards = new DrawableCardUI[6];</b>
+&nbsp;
+<b class="nc">&nbsp;    public DrawableCardContainer(SlidingPanelUI panel) {</b>
+<b class="nc">&nbsp;        this.panel = panel;</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().setDrawableCardContainer(this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void addDrawableCard(CardGameObject card, int position) {
+<b class="nc">&nbsp;        DrawableCardUI drawableCard = new DrawableCardUI(card, Vector2.zero, Vector2.zero);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(drawableCard);</b>
+&nbsp;
+<b class="nc">&nbsp;        addDrawableCard(drawableCard, position);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addDrawableCard(DrawableCardUI card, int position) {
+<b class="nc">&nbsp;        if (position &lt; 0 || position &gt;= 6)</b>
+<b class="nc">&nbsp;            throw new RuntimeException(&quot;Invalid position&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (drawableCards[position] != null) {</b>
+<b class="nc">&nbsp;            throw new RuntimeException(&quot;Can&#39;t create a new drawable card because one is already instantiated at this position&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        drawableCards[position] = card;</b>
+<b class="nc">&nbsp;        updateDrawableCardsPosition();</b>
+<b class="nc">&nbsp;        updateDrawableCardsSize();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addDrawableCard(List&lt;CardGameObject&gt; cards) {
+<b class="nc">&nbsp;        for (int i = 0; i &lt; drawableCards.length &amp;&amp; i &lt; cards.size(); i++) {</b>
+<b class="nc">&nbsp;            addDrawableCard(cards.get(i), i);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void clearDrawableCards() {
+<b class="nc">&nbsp;        CustomScene scene = ScenesManager.getInstance().getActiveScene();</b>
+<b class="nc">&nbsp;        Arrays.stream(drawableCards).filter(Objects::nonNull).forEach(scene::destroy);</b>
+<b class="nc">&nbsp;        Arrays.fill(drawableCards, null);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void updateDrawableCardsPosition() {
+<b class="nc">&nbsp;        for (int i = 0; i &lt; 6; i++) {</b>
+<b class="nc">&nbsp;            if (drawableCards[i] == null)</b>
+&nbsp;                continue;
+&nbsp;
+<b class="nc">&nbsp;            drawableCards[i].getTransform().position = ScreenPercentageTransform</b>
+<b class="nc">&nbsp;                    .parentRelatedPositionToScreenPosition(</b>
+&nbsp;                            DRAWABLE_CARDS_POSITIONS[i],
+<b class="nc">&nbsp;                            panel.getTransform()</b>
+&nbsp;                    );
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void updateDrawableCardsSize() {
+<b class="nc">&nbsp;        Arrays.stream(drawableCards).filter(Objects::nonNull).forEach(</b>
+&nbsp;                drawableCard -&gt;
+<b class="nc">&nbsp;                        drawableCard.getTransform().size = ScreenPercentageTransform</b>
+<b class="nc">&nbsp;                                .parentRelatedSizeToScreenSize(PANEL_CARD_SIZE, panel.getTransform())</b>
+&nbsp;
+&nbsp;        );
+&nbsp;    }
+&nbsp;
+&nbsp;    public void update() {
+<b class="nc">&nbsp;        updateDrawableCardsPosition();</b>
+<b class="nc">&nbsp;        updateDrawableCardsSize();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void prioritizeRendering() {
+<b class="nc">&nbsp;        CustomScene scene = ScenesManager.getInstance().getActiveScene();</b>
+<b class="nc">&nbsp;        Arrays.stream(drawableCards).forEach(scene::renderAsLast);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public int removeDrawableCard(DrawableCardUI card) {
+<b class="nc">&nbsp;        int pos = Arrays.asList(drawableCards).indexOf(card);</b>
+<b class="nc">&nbsp;        if (pos != -1)</b>
+<b class="nc">&nbsp;            drawableCards[pos] = null;</b>
+<b class="nc">&nbsp;        return pos;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

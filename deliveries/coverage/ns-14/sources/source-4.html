@@ -1,0 +1,299 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ScenesManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.gameManagers</a>
+</div>
+
+<h1>Coverage Summary for Class: ScenesManager (it.polimi.ingsw.lb03.GUI.gameManagers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ScenesManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.gameManagers;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.GameEntity;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.camera.Camera;
+&nbsp;import it.polimi.ingsw.lb03.GUI.exceptions.NoActiveCameraException;
+&nbsp;import it.polimi.ingsw.lb03.GUI.scenes.CustomScene;
+&nbsp;import javafx.stage.Stage;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="nc">&nbsp;public final class ScenesManager {</b>
+&nbsp;    private static ScenesManager instance;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * in debug mode colliders are rendered
+&nbsp;     **/
+<b class="nc">&nbsp;    public final boolean debugMode = false;</b>
+&nbsp;
+&nbsp;    private CustomScene activeScene;
+&nbsp;    private Camera activeCamera;
+&nbsp;    private Stage stage;
+&nbsp;
+&nbsp;
+&nbsp;    public static ScenesManager getInstance() {
+<b class="nc">&nbsp;        if (instance == null)</b>
+<b class="nc">&nbsp;            instance = new ScenesManager();</b>
+<b class="nc">&nbsp;        return instance;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Stage getStage() {
+<b class="nc">&nbsp;        return stage;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * game entities in this list will be notified on screen resize
+&nbsp;     **/
+<b class="nc">&nbsp;    private final List&lt;GameEntity&gt; resizables = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * loads a new scene and closes the current scene if opened
+&nbsp;     *
+&nbsp;     * @param scene scene to load
+&nbsp;     **/
+&nbsp;    public void loadScene(CustomScene scene) {
+<b class="nc">&nbsp;        if (activeScene != null) closeScene();</b>
+&nbsp;
+<b class="nc">&nbsp;        activeScene = scene;</b>
+&nbsp;
+<b class="nc">&nbsp;        activeScene.widthProperty().addListener((observable, oldValue, newValue) -&gt; notifyResize());</b>
+<b class="nc">&nbsp;        activeScene.heightProperty().addListener((observable, oldValue, newValue) -&gt; notifyResize());</b>
+&nbsp;
+<b class="nc">&nbsp;        activeScene.awake();</b>
+<b class="nc">&nbsp;        activeScene.build();</b>
+&nbsp;
+<b class="nc">&nbsp;        stage.setScene(activeScene);</b>
+<b class="nc">&nbsp;        stage.show();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * sets javafx stage, should be called on application launch
+&nbsp;     **/
+&nbsp;    public void setStage(Stage stage) {
+<b class="nc">&nbsp;        this.stage = stage;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * get width of the active scene
+&nbsp;     *
+&nbsp;     * @return width of the active scene
+&nbsp;     **/
+&nbsp;    public float getSceneWidth() {
+<b class="nc">&nbsp;        return (float) activeScene.getWidth();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * get height of the active scene
+&nbsp;     *
+&nbsp;     * @return height of the active scene
+&nbsp;     **/
+&nbsp;    public float getSceneHeight() {
+<b class="nc">&nbsp;        return (float) activeScene.getHeight();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public float getStageWidth() {
+<b class="nc">&nbsp;        return (float) stage.getWidth();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public float getStageHeight() {
+<b class="nc">&nbsp;        return (float) stage.getHeight();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return active scene, null if none is active
+&nbsp;     **/
+&nbsp;    public CustomScene getActiveScene() {
+<b class="nc">&nbsp;        return activeScene;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * force scene closure, can cause runtime exceptions.
+&nbsp;     * use requestSceneClosure to avoid exceptions
+&nbsp;     **/
+&nbsp;    public void closeScene() {
+<b class="nc">&nbsp;        activeScene = null;</b>
+<b class="nc">&nbsp;        activeCamera = null;</b>
+<b class="nc">&nbsp;        DragManager.reset();</b>
+<b class="nc">&nbsp;        PanelManager.reset();</b>
+&nbsp;
+<b class="nc">&nbsp;        TimeManager.getInstance().doLater(() -&gt; {</b>
+<b class="nc">&nbsp;            resizables.clear();</b>
+<b class="nc">&nbsp;            TimeManager.getInstance().clearUpdaters();</b>
+<b class="nc">&nbsp;            InputManager.getInstance().clearMouseListeners();</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * set the camera that will render the scene
+&nbsp;     *
+&nbsp;     * @param camera camera to render from
+&nbsp;     **/
+&nbsp;    public void setActiveCamera(Camera camera) {
+<b class="nc">&nbsp;        activeCamera = camera;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return active camera for the current scene
+&nbsp;     **/
+&nbsp;    public Camera getActiveCamera() {
+<b class="nc">&nbsp;        if (activeCamera == null)</b>
+<b class="nc">&nbsp;            throw new NoActiveCameraException();</b>
+<b class="nc">&nbsp;        return activeCamera;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * adds a game entity to the list of resizables
+&nbsp;     *
+&nbsp;     * @param resizable game entity that needs to be notified on screen resize
+&nbsp;     **/
+&nbsp;    public void addResizable(GameEntity resizable) {
+<b class="nc">&nbsp;        resizables.add(resizable);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * removes a game entity to the list of resizables
+&nbsp;     *
+&nbsp;     * @param resizable game entity that no longer needs to be notified on screen resize
+&nbsp;     **/
+&nbsp;    public void removeResizable(GameEntity resizable) {
+<b class="nc">&nbsp;        resizables.remove(resizable);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * calls onResize method for each game entity in the resizables list
+&nbsp;     **/
+&nbsp;    public void notifyResize() {
+<b class="nc">&nbsp;        resizables.forEach(GameEntity::onResize);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * instantiates the game entity in the active scene.
+&nbsp;     * Instantiated entities will be rendered on each frame
+&nbsp;     *
+&nbsp;     * @param gameEntity game entity to be instantiated
+&nbsp;     **/
+&nbsp;    public void Instantiate(GameEntity gameEntity) {
+<b class="nc">&nbsp;        activeScene.instantiate(gameEntity);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * destroys the game entity in the active scene.
+&nbsp;     * Destroyed entities won&#39;t be rendered
+&nbsp;     *
+&nbsp;     * @param gameEntity game entity to be destroyed
+&nbsp;     **/
+&nbsp;    public void Destroy(GameEntity gameEntity) {
+<b class="nc">&nbsp;        activeScene.destroy(gameEntity);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

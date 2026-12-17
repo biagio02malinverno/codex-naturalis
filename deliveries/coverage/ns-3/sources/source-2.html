@@ -1,0 +1,256 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ObjectivePrinter</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.CLI.printers</a>
+</div>
+
+<h1>Coverage Summary for Class: ObjectivePrinter (it.polimi.ingsw.lb03.CLI.printers)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ObjectivePrinter</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/33)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ObjectivePrinter$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/35)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.CLI.printers;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.conditions.CardArrangement;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.conditions.PointConditionType;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.objective.ObjectiveCard;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.CLI.CLIUtil.*;
+&nbsp;
+&nbsp;public class ObjectivePrinter {
+&nbsp;    private final PointConditionType condition;
+&nbsp;    private final CardArrangement arrangement;
+&nbsp;
+<b class="nc">&nbsp;    public ObjectivePrinter(ObjectiveCard card) {</b>
+<b class="nc">&nbsp;        this.condition = card.getConditionAsType();</b>
+<b class="nc">&nbsp;        arrangement = card.getArrangement();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void print() {
+<b class="nc">&nbsp;        switch (this.condition) {</b>
+&nbsp;            case FUNGI_COND:
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + RED_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji() + RESET_COLOR);</b>
+&nbsp;                break;
+&nbsp;            case PLANT_COND:
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + GREEN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji() + RESET_COLOR);</b>
+&nbsp;                break;
+&nbsp;            case ANIMAL_COND:
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + CYAN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji() + RESET_COLOR);</b>
+&nbsp;                break;
+&nbsp;            case INSECT_COND:
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + PURPLE_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji() + RESET_COLOR);</b>
+&nbsp;                break;
+&nbsp;            case OBJECTS_COND:
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + THREE_EMOJI + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji());</b>
+&nbsp;                break;
+&nbsp;            default: //QUILL,INKWELL,MANUSCRIPT
+<b class="nc">&nbsp;                System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                System.out.println(&quot;\t&quot; + condition.getObjectivePointConditionEmoji());</b>
+&nbsp;                break;
+&nbsp;            case ARRANGEMENT_COND:
+<b class="nc">&nbsp;                switch (arrangement) {</b>
+&nbsp;                    case FUNGI_RIGHT_DIAG:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + RED_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(RED_COLOR +</b>
+&nbsp;                                &quot;\t        ████\n&quot; +
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case PLANT_LEFT_DIAG:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + GREEN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(GREEN_COLOR +</b>
+&nbsp;                                &quot;\t████\n&quot; +
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t        ████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case ANIMAL_RIGHT_DIAG:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + CYAN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(CYAN_COLOR +</b>
+&nbsp;                                &quot;\t        ████\n&quot; +
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case INSECT_LEFT_DIAG:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + TWO_EMOJI + PURPLE_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(PURPLE_COLOR +</b>
+&nbsp;                                &quot;\t████\n&quot; +
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t        ████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case FUNGI_PATTERN:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + THREE_EMOJI + RED_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(RED_COLOR +</b>
+&nbsp;                                &quot;\t████\n&quot; +
+&nbsp;                                &quot;\t████\n&quot; + GREEN_COLOR +
+&nbsp;                                &quot;\t    ████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case PLANT_PATTERN:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + THREE_EMOJI + GREEN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(GREEN_COLOR +</b>
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t    ████\n&quot; + PURPLE_COLOR +
+&nbsp;                                &quot;\t████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case ANIMAL_PATTERN:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + THREE_EMOJI + CYAN_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(RED_COLOR +</b>
+&nbsp;                                &quot;\t    ████\n&quot; + CYAN_COLOR +
+&nbsp;                                &quot;\t████\n&quot; +
+&nbsp;                                &quot;\t████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                    case INSECT_PATTERN:
+<b class="nc">&nbsp;                        System.out.println(&quot;OBJECTIVE: \t&quot; + THREE_EMOJI + PURPLE_COLOR + &quot; points for each set of&quot;);</b>
+<b class="nc">&nbsp;                        System.out.println(CYAN_COLOR +</b>
+&nbsp;                                &quot;\t████\n&quot; + PURPLE_COLOR +
+&nbsp;                                &quot;\t    ████\n&quot; +
+&nbsp;                                &quot;\t    ████&quot; + RESET_COLOR);
+&nbsp;                        break;
+&nbsp;                }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

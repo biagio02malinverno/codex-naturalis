@@ -1,0 +1,316 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DragManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.gameManagers</a>
+</div>
+
+<h1>Coverage Summary for Class: DragManager (it.polimi.ingsw.lb03.GUI.gameManagers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DragManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/59)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.gameManagers;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.CameraDragPlaneUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.PlaceableCardUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CircularCardPlacer;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.HandDisplayerUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.scenes.CustomScene;
+&nbsp;import it.polimi.ingsw.lb03.controllers.GameState;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.CardItem;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCard;
+&nbsp;
+&nbsp;import java.util.Stack;
+&nbsp;
+&nbsp;/**
+&nbsp; * Static class for managing card dragging and placing
+&nbsp; **/
+<b class="nc">&nbsp;public final class DragManager {</b>
+&nbsp;    private static DragManager instance;
+&nbsp;
+&nbsp;    private HandDisplayerUI hand;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Card dragged currently being dragged, null if none
+&nbsp;     **/
+&nbsp;    private PlaceableCardUI currentlyDraggedPlaceableCard;
+&nbsp;    private CameraDragPlaneUI gamePlane;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * List of card placers instantiated in the scene
+&nbsp;     **/
+<b class="nc">&nbsp;    private final Stack&lt;CircularCardPlacer&gt; placerList = new Stack&lt;&gt;();</b>
+&nbsp;
+<b class="nc">&nbsp;    private boolean wasHoveringPlacer = false;</b>
+&nbsp;
+<b class="nc">&nbsp;    private CircularCardPlacer selectedPlacer = null;</b>
+&nbsp;
+&nbsp;
+&nbsp;    public static DragManager getInstance() {
+<b class="nc">&nbsp;        if (instance == null)</b>
+<b class="nc">&nbsp;            instance = new DragManager();</b>
+<b class="nc">&nbsp;        return instance;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void reset() {
+<b class="nc">&nbsp;        instance = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * sets the HandDisplayerUI for the DragManager
+&nbsp;     **/
+&nbsp;    public void setHand(HandDisplayerUI hand) {
+<b class="nc">&nbsp;        this.hand = hand;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public HandDisplayerUI getHand() {
+<b class="nc">&nbsp;        return hand;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * sets the CameraDragPlaneUI for the DragManager
+&nbsp;     **/
+&nbsp;    public void setGamePlane(CameraDragPlaneUI plane) {
+<b class="nc">&nbsp;        gamePlane = plane;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return the CameraDragPlaneUI used by the DragManager
+&nbsp;     **/
+&nbsp;    public CameraDragPlaneUI getGamePlane() {
+<b class="nc">&nbsp;        return gamePlane;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * adds the given CircularCardPlacer to the placers list
+&nbsp;     **/
+&nbsp;    public void addPlacer(CircularCardPlacer placer) {
+<b class="nc">&nbsp;        placerList.add(placer);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * removes the given CircularCardPlacer from the placers list
+&nbsp;     **/
+&nbsp;    public void removePlacer(CircularCardPlacer placer) {
+<b class="nc">&nbsp;        placerList.remove(placer);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void clearPlacers() {
+<b class="nc">&nbsp;        CustomScene scene = ScenesManager.getInstance().getActiveScene();</b>
+<b class="nc">&nbsp;        while (!placerList.isEmpty())</b>
+<b class="nc">&nbsp;            scene.destroy(placerList.pop());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return true iff a cardDragged is currently being dragged
+&nbsp;     **/
+&nbsp;    public boolean isDragging() {
+<b class="nc">&nbsp;        return currentlyDraggedPlaceableCard != null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void handleDraggerPressed(PlaceableCardUI placeableCardUI) {
+<b class="nc">&nbsp;        currentlyDraggedPlaceableCard = placeableCardUI;</b>
+<b class="nc">&nbsp;        hand.removePlaceableCard(placeableCardUI);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * handles the release of a card dragger, placing the card if correctly positioned
+&nbsp;     **/
+&nbsp;    public void handleDraggerReleased() {
+<b class="nc">&nbsp;        PlaceableCardUI cardToPlace = currentlyDraggedPlaceableCard;</b>
+&nbsp;
+<b class="nc">&nbsp;        for (CircularCardPlacer placer : placerList) {</b>
+&nbsp;            //Check if the card can be placed
+<b class="nc">&nbsp;            if (canCardBePlaced(cardToPlace, placer)) {</b>
+<b class="nc">&nbsp;                if (Store.isGoofy()) {</b>
+<b class="nc">&nbsp;                    if (cardToPlace.getCardGameObject().getCard().getFrontside().getResourceType() == CardItem.ANIMAL) {</b>
+<b class="nc">&nbsp;                        Store.getAudio().playAnimalSound();</b>
+<b class="nc">&nbsp;                    } else if (cardToPlace.getCardGameObject().getCard().getFrontside().getResourceType() == CardItem.PLANT) {</b>
+<b class="nc">&nbsp;                        Store.getAudio().playPlantSound();</b>
+&nbsp;                    } else {
+<b class="nc">&nbsp;                        Store.getAudio().playItemCollectedSound();</b>
+&nbsp;                    }
+&nbsp;                } else {
+<b class="nc">&nbsp;                    Store.getAudio().playItemCollectedSound();</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                //place the card
+<b class="nc">&nbsp;                Store.getController().sendPlacedCardMessage(</b>
+<b class="nc">&nbsp;                        cardToPlace.getCardGameObject().getCard().getActiveFace(),</b>
+<b class="nc">&nbsp;                        placer.getTransform().getWorldPosition()</b>
+&nbsp;                );
+&nbsp;
+<b class="nc">&nbsp;                selectedPlacer = placer;</b>
+<b class="nc">&nbsp;                cardToPlace.setPosition(placer.getTransform().getScreenPosition());</b>
+&nbsp;                return;
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            Store.getAudio().playButtonPressedSound();</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        //if the card can&#39;t be placed it&#39;s added back to the hand
+<b class="nc">&nbsp;        hand.addPlaceableCard(cardToPlace);</b>
+<b class="nc">&nbsp;        currentlyDraggedPlaceableCard = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void confirmCardPlacement() {
+<b class="nc">&nbsp;        Store.setGameState(GameState.DRAWING);</b>
+&nbsp;
+<b class="nc">&nbsp;        ScenesManager.getInstance().Destroy(currentlyDraggedPlaceableCard);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().Destroy(selectedPlacer);</b>
+<b class="nc">&nbsp;        currentlyDraggedPlaceableCard = null;</b>
+&nbsp;
+<b class="nc">&nbsp;        Store.setGameState(GameState.DRAWING);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void undoCardPlacement() {
+<b class="nc">&nbsp;        hand.addPlaceableCard(currentlyDraggedPlaceableCard);</b>
+<b class="nc">&nbsp;        currentlyDraggedPlaceableCard = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * checks if the given dragger is hovering a placer and snaps it in place if true
+&nbsp;     *
+&nbsp;     * @return true iff the given card placer is hovering a plcer
+&nbsp;     **/
+&nbsp;    public boolean isHoveringAPlacer(PlaceableCardUI dragger) {
+<b class="nc">&nbsp;        if (placerList.isEmpty())</b>
+<b class="nc">&nbsp;            wasHoveringPlacer = false;</b>
+&nbsp;
+<b class="nc">&nbsp;        for (CircularCardPlacer placer : placerList) {</b>
+<b class="nc">&nbsp;            if (!wasHoveringPlacer &amp;&amp; canCardBePlaced(dragger, placer)) {</b>
+<b class="nc">&nbsp;                dragger.setPosition(placer.getTransform().getScreenPosition());</b>
+<b class="nc">&nbsp;                dragger.refreshDynamics();</b>
+<b class="nc">&nbsp;                wasHoveringPlacer = true;</b>
+<b class="nc">&nbsp;            } else if (wasHoveringPlacer &amp;&amp; !canCardBePlaced(dragger, placer)) {</b>
+<b class="nc">&nbsp;                wasHoveringPlacer = false;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return wasHoveringPlacer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * returns true if the given cardDragger can place the card inside the given card placer
+&nbsp;     **/
+&nbsp;    private boolean canCardBePlaced(PlaceableCardUI cardDraggerToPlace, CircularCardPlacer placer) {
+<b class="nc">&nbsp;        return placer.isInsideCollider(InputManager.getInstance().getMousePositionThisFrame())</b>
+<b class="nc">&nbsp;                &amp;&amp; gamePlane.isInsideCollider(placer.getTransform().getScreenPosition())</b>
+<b class="nc">&nbsp;                &amp;&amp; placer.isInsideCollider(cardDraggerToPlace.getTransform().getScreenPosition());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addCardToHand(PlayableCard card) {
+<b class="nc">&nbsp;        hand.addPlaceableCard(new CardGameObject(card));</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

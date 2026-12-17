@@ -1,0 +1,145 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ObjectiveCardContainer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: ObjectiveCardContainer (it.polimi.ingsw.lb03.GUI.components.custom.utils)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ObjectiveCardContainer</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.utils;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.ImageViewUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances.SlidingPanelUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.PanelManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;import javafx.scene.image.Image;
+&nbsp;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;public class ObjectiveCardContainer {
+&nbsp;    SlidingPanelUI panel;
+<b class="nc">&nbsp;    private ImageViewUI[] objectiveCards = new ImageViewUI[3];</b>
+&nbsp;
+<b class="nc">&nbsp;    private static final Vector2[] OBJECTIVE_CARDS_POSITIONS = {</b>
+&nbsp;            new Vector2(.38f, .77f),
+&nbsp;            new Vector2(.77f, .77f),
+&nbsp;            new Vector2(.575f, .91f)
+&nbsp;    };
+<b class="nc">&nbsp;    private static final Vector2 PANEL_CARD_SIZE = new Vector2(.2f, .06f);</b>
+&nbsp;
+<b class="nc">&nbsp;    public ObjectiveCardContainer(SlidingPanelUI panel) {</b>
+<b class="nc">&nbsp;        this.panel = panel;</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().setObjectiveCardContainer(this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void render(GraphicsContext gc) {
+<b class="nc">&nbsp;        Arrays.stream(objectiveCards).filter(Objects::nonNull).forEach(c -&gt; c.render(gc));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addObjectiveCard(Image sprite, int position) {
+<b class="nc">&nbsp;        objectiveCards[position] = new ImageViewUI(</b>
+&nbsp;                sprite,
+&nbsp;                OBJECTIVE_CARDS_POSITIONS[position],
+&nbsp;                PANEL_CARD_SIZE,
+<b class="nc">&nbsp;                panel.getTransform()</b>
+&nbsp;        );
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

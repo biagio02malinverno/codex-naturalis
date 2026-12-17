@@ -1,0 +1,168 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PointConditionType</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models.cards.conditions</a>
+</div>
+
+<h1>Coverage Summary for Class: PointConditionType (it.polimi.ingsw.lb03.models.cards.conditions)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PointConditionType</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models.cards.conditions;
+&nbsp;
+&nbsp;import static it.polimi.ingsw.lb03.CLI.CLIUtil.*;
+&nbsp;
+<b class="nc">&nbsp;public enum PointConditionType {</b>
+<b class="nc">&nbsp;    NO_COND,</b>
+<b class="nc">&nbsp;    CORNERS_COND,</b>
+<b class="nc">&nbsp;    QUILL_COND,</b>
+<b class="nc">&nbsp;    INKWELL_COND,</b>
+<b class="nc">&nbsp;    MANUSCRIPT_COND,</b>
+<b class="nc">&nbsp;    FUNGI_COND,</b>
+<b class="nc">&nbsp;    PLANT_COND,</b>
+<b class="nc">&nbsp;    ANIMAL_COND,</b>
+<b class="nc">&nbsp;    INSECT_COND,</b>
+<b class="nc">&nbsp;    OBJECTS_COND,</b>
+<b class="nc">&nbsp;    ARRANGEMENT_COND;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * For Gold Cards purposes only
+&nbsp;     *
+&nbsp;     * @return the Gold Card condition as an emoji string
+&nbsp;     */
+&nbsp;    public String getGoldPointConditionEmoji() {
+<b class="nc">&nbsp;        return switch (this) {</b>
+<b class="nc">&nbsp;            case CORNERS_COND -&gt; CORNER_COVER_EMOJI;</b>
+<b class="nc">&nbsp;            case QUILL_COND -&gt; QUILL_EMOJI;</b>
+<b class="nc">&nbsp;            case INKWELL_COND -&gt; INKWELL_EMOJI;</b>
+<b class="nc">&nbsp;            case MANUSCRIPT_COND -&gt; MANUSCRIPT_EMOJI;</b>
+<b class="nc">&nbsp;            case NO_COND -&gt; &quot;&quot;;</b>
+<b class="nc">&nbsp;            default -&gt; null;</b>
+&nbsp;        };
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * For Objective Cards purposes only
+&nbsp;     *
+&nbsp;     * @return the Objective Card condition as an emoji string
+&nbsp;     */
+&nbsp;    public String getObjectivePointConditionEmoji() {
+<b class="nc">&nbsp;        return switch (this) {</b>
+<b class="nc">&nbsp;            case FUNGI_COND -&gt; FUNGI_EMOJI + FUNGI_EMOJI + FUNGI_EMOJI;</b>
+<b class="nc">&nbsp;            case PLANT_COND -&gt; PLANT_EMOJI + PLANT_EMOJI + PLANT_EMOJI;</b>
+<b class="nc">&nbsp;            case ANIMAL_COND -&gt; ANIMAL_EMOJI + ANIMAL_EMOJI + ANIMAL_EMOJI;</b>
+<b class="nc">&nbsp;            case INSECT_COND -&gt; INSECT_EMOJI + INSECT_EMOJI + INSECT_EMOJI;</b>
+<b class="nc">&nbsp;            case QUILL_COND -&gt; QUILL_EMOJI + QUILL_EMOJI;</b>
+<b class="nc">&nbsp;            case INKWELL_COND -&gt; INKWELL_EMOJI + INKWELL_EMOJI;</b>
+<b class="nc">&nbsp;            case MANUSCRIPT_COND -&gt; MANUSCRIPT_EMOJI + MANUSCRIPT_EMOJI;</b>
+<b class="nc">&nbsp;            case OBJECTS_COND -&gt; QUILL_EMOJI + INKWELL_EMOJI + MANUSCRIPT_EMOJI;</b>
+<b class="nc">&nbsp;            default -&gt; null;</b>
+&nbsp;        };
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Demo: server + 2 client (jar)",
+      "type": "shell",
+      "windows": { "command": ".\\start.bat demo" },
+      "linux": { "command": "./start.sh demo" },
+      "osx": { "command": "./start.sh demo" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ricompila jar",
+      "type": "shell",
+      "windows": { "command": ".\\start.bat build" },
+      "linux": { "command": "./start.sh build" },
+      "osx": { "command": "./start.sh build" },
+      "problemMatcher": []
+    }
+  ]
+}

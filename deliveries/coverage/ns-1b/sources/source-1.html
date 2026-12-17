@@ -1,0 +1,260 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Board</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.models</a>
+</div>
+
+<h1>Coverage Summary for Class: Board (it.polimi.ingsw.lb03.models)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Board</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (36/36)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.models;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCardFace;
+&nbsp;import it.polimi.ingsw.lb03.models.exceptions.ForbiddenCardPlacementException;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.HashSet;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Set;
+&nbsp;
+&nbsp;/**
+&nbsp; * Represents the game board, containing the current state of the board for the Player it belongs to.
+&nbsp; */
+&nbsp;public class Board implements Serializable {
+&nbsp;    /**
+&nbsp;     * The items held by the player, the resources and objects that the player has
+&nbsp;     */
+<b class="fc">&nbsp;    private final GameItemsCollection itemsHeld = new GameItemsCollection();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The cards placed on the board, with their position as the key
+&nbsp;     */
+<b class="fc">&nbsp;    private final HashMap&lt;Vector2, PlayableCardFace&gt; cards = new HashMap&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The available positions where a card can be placed, constantly updated when a new card is placed
+&nbsp;     * Returned by the server to the client to show the available positions where the player can place a card
+&nbsp;     */
+<b class="fc">&nbsp;    private final Set&lt;Vector2&gt; availablePositions = new HashSet&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The invalid positions where a card can&#39;t be placed, constantly updated when a new card is placed
+&nbsp;     * Used to check if a position is valid or not
+&nbsp;     */
+<b class="fc">&nbsp;    private final Set&lt;Vector2&gt; invalidPositions = new HashSet&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The points of the player, updated when a card is placed
+&nbsp;     */
+<b class="fc">&nbsp;    private int points = 0;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The position of the last card placed on the board
+&nbsp;     */
+&nbsp;    private Vector2 lastCardPosition;
+&nbsp;
+<b class="fc">&nbsp;    public Board() {</b>
+&nbsp;        // The first card can be placed in the center of the board
+<b class="fc">&nbsp;        availablePositions.add(new Vector2(0, 0));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if a card can be placed in a certain position on the board and if it can, places it
+&nbsp;     * and updates the available and invalid positions
+&nbsp;     *
+&nbsp;     * @param position The position where the card will be placed
+&nbsp;     * @param card     The card that will be placed
+&nbsp;     */
+&nbsp;    public void placeCard(Vector2 position, PlayableCardFace card) throws ForbiddenCardPlacementException {
+<b class="fc">&nbsp;        if (!card.areRequirementsSatisfied(itemsHeld)) {</b>
+<b class="fc">&nbsp;            Logger.log.Debug(&quot;Player trying to place a card without the required resources: held resources: &quot; + itemsHeld + &quot;, required resources: &quot; + card.getRequiredResources());</b>
+<b class="fc">&nbsp;            throw new ForbiddenCardPlacementException(&quot;You don&#39;t have the required resources to place this card&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (!availablePositions.contains(position)) {</b>
+<b class="fc">&nbsp;            throw new ForbiddenCardPlacementException(&quot;You can&#39;t place a card in this position&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.lastCardPosition = position;</b>
+<b class="fc">&nbsp;        cards.put(position, card);</b>
+&nbsp;
+<b class="fc">&nbsp;        availablePositions.remove(position);</b>
+&nbsp;
+&nbsp;        // Add to invalidPositions all the invalid positions of the new card (the ones where the corners are hidden)
+<b class="fc">&nbsp;        invalidPositions.addAll(card.getInvalidPlacementCoordinates(position));</b>
+<b class="fc">&nbsp;        availablePositions.removeAll(invalidPositions);</b>
+&nbsp;
+&nbsp;        // Add to availablePositions all the valid positions of the new card (the ones where the corners are not hidden)
+&nbsp;        // Except for the positions where there is already a card or the positions that are already invalid
+<b class="fc">&nbsp;        card.getValidPlacementsPositions(position).stream()</b>
+<b class="fc">&nbsp;                .filter(p -&gt; !cards.containsKey(p) &amp;&amp; !invalidPositions.contains(p))</b>
+<b class="fc">&nbsp;                .forEach(availablePositions::add);</b>
+<b class="fc">&nbsp;        addItems(card);</b>
+<b class="fc">&nbsp;        removeCoveredItems(position);</b>
+<b class="fc">&nbsp;        addPoints(card);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds the items of the card to the board stats
+&nbsp;     *
+&nbsp;     * @param card The card that is placed on the board
+&nbsp;     */
+&nbsp;    private void addItems(PlayableCardFace card) {
+<b class="fc">&nbsp;        GameItemsCollection cardStats = card.getItems();</b>
+<b class="fc">&nbsp;        this.itemsHeld.add(cardStats);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Removes the resources that are covered by the new card placed on the board
+&nbsp;     * This is used to keep track of the resources that are still available to the player
+&nbsp;     *
+&nbsp;     * @param position The position where the new card is placed
+&nbsp;     */
+&nbsp;    private void removeCoveredItems(Vector2 position) {
+<b class="fc">&nbsp;        List&lt;Vector2&gt; possibleNeighboursCardsPosition = PlayableCardFace.getAllCornersPositions(position);</b>
+&nbsp;
+<b class="fc">&nbsp;        for (int i = 0; i &lt; possibleNeighboursCardsPosition.size(); i++) {</b>
+<b class="fc">&nbsp;            if (!cards.containsKey(possibleNeighboursCardsPosition.get(i)))</b>
+&nbsp;                continue;
+&nbsp;
+<b class="fc">&nbsp;            PlayableCardFace neighbourCard = cards.get(possibleNeighboursCardsPosition.get(i));</b>
+<b class="fc">&nbsp;            itemsHeld.remove(neighbourCard.getCornerByIndex((i + 2) % 4).getItem());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public Vector2 getLastCardPosition() {
+<b class="fc">&nbsp;        return this.lastCardPosition;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds the points of the card to the player&#39;s points
+&nbsp;     */
+&nbsp;    private void addPoints(PlayableCardFace card) {
+<b class="fc">&nbsp;        points += card.getPoints(this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public GameItemsCollection getItemsHeld() {
+<b class="fc">&nbsp;        return itemsHeld;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public HashMap&lt;Vector2, PlayableCardFace&gt; getCards() {
+<b class="fc">&nbsp;        return cards;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Set&lt;Vector2&gt; getAvailablePositions() {
+<b class="fc">&nbsp;        return availablePositions;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getPoints() {
+<b class="fc">&nbsp;        return points;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

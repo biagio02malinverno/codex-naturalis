@@ -1,0 +1,286 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > HandDisplayerUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: HandDisplayerUI (it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">HandDisplayerUI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/59)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameObjects.instances.CardGameObject;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.gameUIs.GameUI;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.custom.utils.ImageLoader;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.DragManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.PanelManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.TimeManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.instances.ScreenPercentageTransform;
+&nbsp;import javafx.scene.canvas.GraphicsContext;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class HandDisplayerUI extends GameUI {
+&nbsp;    /**
+&nbsp;     * list of draggers displayed in hand
+&nbsp;     **/
+<b class="nc">&nbsp;    private final List&lt;HoldableUI&gt; heldObjs = new ArrayList&lt;&gt;(3);</b>
+&nbsp;    private final Vector2 marginInPanelPercentage;
+<b class="nc">&nbsp;    private CardPlaceholderUI placeholder = null;</b>
+&nbsp;    private float xMax, xMin;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param positionInScreenPercentage position of the panel expressed in screen percentage
+&nbsp;     * @param sizeInScreenPercentage     size of the panel expressed in screen percentage
+&nbsp;     * @param marginInPanelPercentage    percentage of the panel left empty as margin for the card
+&nbsp;     **/
+&nbsp;    public HandDisplayerUI(Vector2 positionInScreenPercentage, Vector2 sizeInScreenPercentage, Vector2 marginInPanelPercentage) {
+<b class="nc">&nbsp;        super(new ScreenPercentageTransform(positionInScreenPercentage, sizeInScreenPercentage));</b>
+<b class="nc">&nbsp;        this.marginInPanelPercentage = marginInPanelPercentage;</b>
+&nbsp;
+<b class="nc">&nbsp;        placeholder = new CardPlaceholderUI();</b>
+&nbsp;
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(this);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(placeholder);</b>
+&nbsp;
+<b class="nc">&nbsp;        setSprite(ImageLoader.load(&quot;/Asset_handbar.png&quot;));</b>
+&nbsp;
+<b class="nc">&nbsp;        DragManager.getInstance().setHand(this);</b>
+<b class="nc">&nbsp;        PanelManager.getInstance().setHand(this);</b>
+<b class="nc">&nbsp;        TimeManager.getInstance().doLater(() -&gt; {</b>
+<b class="nc">&nbsp;            ScenesManager.getInstance().addResizable(this);</b>
+&nbsp;        });
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds a card to the hand by instantiating a new placeable card
+&nbsp;     **/
+&nbsp;    public void addPlaceableCard(CardGameObject card) {
+<b class="nc">&nbsp;        PlaceableCardUI placeableCardUI = new PlaceableCardUI(card);</b>
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().instantiate(placeableCardUI);</b>
+<b class="nc">&nbsp;        addPlaceableCard(placeableCardUI);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds the placeableCard to the hand at the given index
+&nbsp;     **/
+&nbsp;    public void addPlaceableCard(int pos, PlaceableCardUI placeableCardUI) {
+<b class="nc">&nbsp;        heldObjs.add(pos, placeableCardUI);</b>
+<b class="nc">&nbsp;        placeableCardUI.setUIMode(true);</b>
+<b class="nc">&nbsp;        updateCardsPositions();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds the placeableCard to the hand as last
+&nbsp;     **/
+&nbsp;    public void addPlaceableCard(PlaceableCardUI placeableCardUI) {
+<b class="nc">&nbsp;        addPlaceableCard(heldObjs.size(), placeableCardUI);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Removes card from the hand
+&nbsp;     **/
+&nbsp;    public void removePlaceableCard(PlaceableCardUI placeableCardUI) {
+<b class="nc">&nbsp;        heldObjs.remove(placeableCardUI);</b>
+<b class="nc">&nbsp;        updateCardsPositions();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onResize() {
+<b class="nc">&nbsp;        super.onResize();</b>
+<b class="nc">&nbsp;        updateCardsPositions();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addPlaceholder(Vector2 position) {
+<b class="nc">&nbsp;        heldObjs.add(placeholder);</b>
+<b class="nc">&nbsp;        placeholder.setActive(true);</b>
+<b class="nc">&nbsp;        updateCardsPositions();</b>
+<b class="nc">&nbsp;        updatePlaceholderPosition(position);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int removePlaceholder() {
+<b class="nc">&nbsp;        int placeholderPosition = heldObjs.indexOf(placeholder);</b>
+<b class="nc">&nbsp;        heldObjs.remove(placeholder);</b>
+<b class="nc">&nbsp;        placeholder.setActive(false);</b>
+<b class="nc">&nbsp;        updateCardsPositions();</b>
+<b class="nc">&nbsp;        return placeholderPosition;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void updatePlaceholderPosition(Vector2 position) {
+<b class="nc">&nbsp;        float x = position.x;</b>
+<b class="nc">&nbsp;        int pos = heldObjs.indexOf(placeholder);</b>
+<b class="nc">&nbsp;        int desiredPos = ((x &gt; xMin) ? 1 : 0) + ((x &gt; xMax) ? 1 : 0);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (pos != desiredPos) {</b>
+<b class="nc">&nbsp;            heldObjs.remove(placeholder);</b>
+<b class="nc">&nbsp;            heldObjs.add(desiredPos, placeholder);</b>
+<b class="nc">&nbsp;            updateCardsPositions();</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * calculates the position and the size of the cards
+&nbsp;     * based on the panel dimensions and the margin
+&nbsp;     **/
+&nbsp;    private void updateCardsPositions() {
+<b class="nc">&nbsp;        int n = heldObjs.size();</b>
+&nbsp;
+&nbsp;        //do nothing if no card needs to be diplayed
+<b class="nc">&nbsp;        if (n == 0)</b>
+&nbsp;            return;
+&nbsp;
+&nbsp;        //convert dimensions in screen size
+<b class="nc">&nbsp;        Vector2 handDisplayerSize = getTransform().getScreenSize();</b>
+<b class="nc">&nbsp;        Vector2 handDisplayerPosition = getTransform().getScreenPosition();</b>
+<b class="nc">&nbsp;        Vector2 margin = new Vector2(handDisplayerSize.x * marginInPanelPercentage.x, handDisplayerSize.y * marginInPanelPercentage.y);</b>
+&nbsp;
+&nbsp;
+&nbsp;        //calculate the available region for each card
+<b class="nc">&nbsp;        float availableRegionSizeX = (handDisplayerSize.x - (n + 1) * margin.x / 2) / n;</b>
+<b class="nc">&nbsp;        float availableRegionSizeY = (handDisplayerSize.y - margin.y);</b>
+&nbsp;        //update the sizes of the draggers based on the calculations
+<b class="nc">&nbsp;        heldObjs.forEach(dragger -&gt;</b>
+<b class="nc">&nbsp;                dragger.getTransform().size = new Vector2(availableRegionSizeX, availableRegionSizeY)</b>
+&nbsp;        );
+&nbsp;
+&nbsp;
+&nbsp;        //get the width of each card
+<b class="nc">&nbsp;        float width = heldObjs.get(0).getTransform().getScreenSize().x * 2;</b>
+&nbsp;        //find position of the first card
+<b class="nc">&nbsp;        float startingPosition = -(n - 1) * (width + margin.x) / 2;</b>
+&nbsp;        //find the distance between two consecutive cards
+<b class="nc">&nbsp;        float displacement = width + margin.x;</b>
+&nbsp;
+&nbsp;        //updates the positions of the draggers based on the calculations
+<b class="nc">&nbsp;        heldObjs.forEach(dragger -&gt;</b>
+<b class="nc">&nbsp;                dragger.setPosition(new Vector2(</b>
+<b class="nc">&nbsp;                        handDisplayerPosition.x + startingPosition + displacement * heldObjs.indexOf(dragger),</b>
+&nbsp;                        handDisplayerPosition.y
+&nbsp;                ))
+&nbsp;        );
+&nbsp;
+<b class="nc">&nbsp;        xMin = heldObjs.stream().filter(c -&gt; c != placeholder)</b>
+<b class="nc">&nbsp;                .map(d -&gt; d.getTransform().getScreenPosition().x).min(Float::compareTo).orElse(0f);</b>
+<b class="nc">&nbsp;        xMax = heldObjs.stream().filter(c -&gt; c != placeholder)</b>
+<b class="nc">&nbsp;                .map(d -&gt; d.getTransform().getScreenPosition().x).max(Float::compareTo).orElse(0f);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void render(GraphicsContext gc) {
+<b class="nc">&nbsp;        super.render(gc);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

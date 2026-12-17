@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Server",
+      "request": "launch",
+      "mainClass": "it.polimi.ingsw.lb03.Main",
+      "projectName": "LB03",
+      "args": "--server"
+    },
+    {
+      "type": "java",
+      "name": "Client GUI (giocatore 1)",
+      "request": "launch",
+      "mainClass": "it.polimi.ingsw.lb03.Main",
+      "projectName": "LB03",
+      "args": "--server-url=localhost"
+    },
+    {
+      "type": "java",
+      "name": "Client GUI (giocatore 2)",
+      "request": "launch",
+      "mainClass": "it.polimi.ingsw.lb03.Main",
+      "projectName": "LB03",
+      "args": "--server-url=localhost"
+    },
+    {
+      "type": "java",
+      "name": "Client CLI (terminale)",
+      "request": "launch",
+      "mainClass": "it.polimi.ingsw.lb03.Main",
+      "projectName": "LB03",
+      "args": "--cli --server-url=localhost",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Partita demo: server + 2 client GUI",
+      "configurations": ["Server", "Client GUI (giocatore 1)", "Client GUI (giocatore 2)"],
+      "stopAll": true
+    },
+    {
+      "name": "Partita mista: server + GUI + CLI",
+      "configurations": ["Server", "Client GUI (giocatore 1)", "Client CLI (terminale)"],
+      "stopAll": true
+    }
+  ]
+}

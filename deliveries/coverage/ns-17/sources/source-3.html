@@ -1,0 +1,185 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ScreenPercentageTransform</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.maths.transforms.instances</a>
+</div>
+
+<h1>Coverage Summary for Class: ScreenPercentageTransform (it.polimi.ingsw.lb03.GUI.maths.transforms.instances)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ScreenPercentageTransform</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.maths.transforms.instances;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.transforms.Transform;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * A transform that stores position and size in screen percentage coordinates. &lt;br&gt;&lt;br&gt;
+&nbsp; * Example: &lt;br&gt;
+&nbsp; * (0.1, 0.2)  ==&gt;  10% of screen width and 20% of screen height.
+&nbsp; **/
+&nbsp;public class ScreenPercentageTransform extends ScreenTransform {
+&nbsp;    Transform parent;
+&nbsp;
+&nbsp;    public ScreenPercentageTransform() {
+<b class="nc">&nbsp;        super();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public ScreenPercentageTransform(Vector2 position, Vector2 size) {
+<b class="nc">&nbsp;        super(position, size);</b>
+<b class="nc">&nbsp;        parent = null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public ScreenPercentageTransform(Vector2 position, Vector2 size, Transform parent) {
+<b class="nc">&nbsp;        super(position, size);</b>
+<b class="nc">&nbsp;        this.parent = parent;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public Vector2 getScreenPosition() {
+<b class="nc">&nbsp;        Vector2 parentSize = getParentSize();</b>
+<b class="nc">&nbsp;        Vector2 parentPosition = getParentPosition();</b>
+&nbsp;
+<b class="nc">&nbsp;        return percentageToScreen(parentSize, parentPosition, position);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public Vector2 getScreenSize() {
+<b class="nc">&nbsp;        Vector2 parentSize = getParentSize();</b>
+<b class="nc">&nbsp;        return new Vector2(size.x * parentSize.x, size.y * parentSize.y);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static Vector2 parentRelatedPositionToScreenPosition(Vector2 childPosition, Transform parent) {
+<b class="nc">&nbsp;        Vector2 parentSize = parent.getScreenSize().mul(2);</b>
+<b class="nc">&nbsp;        Vector2 parentPosition = parent.getScreenPositionWithTopLeftPivot();</b>
+&nbsp;
+<b class="nc">&nbsp;        return percentageToScreen(parentSize, parentPosition, childPosition);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static Vector2 parentRelatedSizeToScreenSize(Vector2 childSize, Transform parent) {
+<b class="nc">&nbsp;        Vector2 parentSize = parent.getScreenSize().mul(2);</b>
+&nbsp;
+<b class="nc">&nbsp;        return new Vector2(childSize.x * parentSize.x, childSize.y * parentSize.y);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private static Vector2 percentageToScreen(Vector2 parentSize, Vector2 parentPosition, Vector2 position) {
+<b class="nc">&nbsp;        return new Vector2(parentPosition.x + position.x * parentSize.x, parentPosition.y + position.y * parentSize.y);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected Vector2 getParentSize() {
+<b class="nc">&nbsp;        return (parent == null) ? new Vector2(ScenesManager.getInstance().getSceneWidth(), ScenesManager.getInstance().getSceneHeight()) : parent.getScreenSize().mul(2);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected Vector2 getParentPosition() {
+<b class="nc">&nbsp;        return (parent == null) ? Vector2.zero : parent.getScreenPositionWithTopLeftPivot();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

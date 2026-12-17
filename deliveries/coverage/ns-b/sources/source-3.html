@@ -1,0 +1,184 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PopUpPanel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.GUI.components.javafx</a>
+</div>
+
+<h1>Coverage Summary for Class: PopUpPanel (it.polimi.ingsw.lb03.GUI.components.javafx)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PopUpPanel</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.GUI.components.javafx;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.components.javafx.gameSelectionMenu.playersCountSelection.CancelButton;
+&nbsp;import it.polimi.ingsw.lb03.GUI.gameManagers.ScenesManager;
+&nbsp;import javafx.geometry.HPos;
+&nbsp;import javafx.geometry.Insets;
+&nbsp;import javafx.geometry.VPos;
+&nbsp;import javafx.scene.control.Button;
+&nbsp;import javafx.scene.control.Label;
+&nbsp;import javafx.scene.layout.*;
+&nbsp;import javafx.scene.paint.Color;
+&nbsp;import javafx.scene.text.Font;
+&nbsp;import javafx.scene.text.FontWeight;
+&nbsp;
+&nbsp;public class PopUpPanel extends StackPane {
+&nbsp;    private final VBox panel;
+&nbsp;    private StackPane header;
+&nbsp;    private StackPane body;
+&nbsp;    private StackPane bottom;
+&nbsp;    private final String headerColor;
+&nbsp;
+<b class="nc">&nbsp;    public PopUpPanel(float width, float height, String bodyColor, String headerColor) {</b>
+<b class="nc">&nbsp;        this.headerColor = headerColor;</b>
+&nbsp;
+<b class="nc">&nbsp;        panel = new VBox();</b>
+<b class="nc">&nbsp;        panel.setMaxHeight(height);</b>
+<b class="nc">&nbsp;        panel.setMaxWidth(width);</b>
+&nbsp;
+<b class="nc">&nbsp;        panel.setStyle(</b>
+&nbsp;                &quot;-fx-background-radius: 18 18 18 18;&quot; +
+&nbsp;                        &quot;-fx-background-color:&quot; + bodyColor + &quot;;&quot; +
+&nbsp;                        &quot;-fx-border-radius: 18 18 18 18;&quot;
+&nbsp;        );
+<b class="nc">&nbsp;        getChildren().add(panel);</b>
+&nbsp;
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().getStackPane().getChildren().add(this);</b>
+&nbsp;
+<b class="nc">&nbsp;        build();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void build() {
+&nbsp;        //creating header
+<b class="nc">&nbsp;        header = new StackPane();</b>
+<b class="nc">&nbsp;        header.setStyle(&quot;-fx-background-color: &quot; + headerColor + &quot;; -fx-background-radius: 18 18 0 0&quot;);</b>
+<b class="nc">&nbsp;        header.setPadding(new Insets(20));</b>
+&nbsp;
+&nbsp;        //creating body
+<b class="nc">&nbsp;        body = new StackPane();</b>
+<b class="nc">&nbsp;        body.setPadding(new Insets(10));</b>
+<b class="nc">&nbsp;        VBox.setVgrow(body, Priority.ALWAYS);</b>
+&nbsp;
+&nbsp;        //creating bottom
+<b class="nc">&nbsp;        bottom = new StackPane();</b>
+<b class="nc">&nbsp;        bottom.setPadding(new Insets(0, 0, 10, 0));</b>
+&nbsp;
+<b class="nc">&nbsp;        panel.getChildren().add(header);</b>
+<b class="nc">&nbsp;        panel.getChildren().add(body);</b>
+<b class="nc">&nbsp;        panel.getChildren().add(bottom);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public VBox getPanel() {
+<b class="nc">&nbsp;        return panel;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void close() {
+<b class="nc">&nbsp;        ScenesManager.getInstance().getActiveScene().getStackPane().getChildren().remove(this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public StackPane getHeader() {
+<b class="nc">&nbsp;        return header;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public StackPane getBody() {
+<b class="nc">&nbsp;        return body;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public StackPane getBottom() {
+<b class="nc">&nbsp;        return bottom;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

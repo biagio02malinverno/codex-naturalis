@@ -1,0 +1,226 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameServerClient</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.network.client</a>
+</div>
+
+<h1>Coverage Summary for Class: GameServerClient (it.polimi.ingsw.lb03.network.client)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameServerClient</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameServerClient$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/31)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.network.client;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.controllers.Store;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toClient.*;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toGameServer.PongMessage;
+&nbsp;import it.polimi.ingsw.lb03.utils.Logger;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;
+&nbsp;public final class GameServerClient extends SocketClient {
+&nbsp;    public GameServerClient(String serverUrl, int port) throws IOException {
+<b class="nc">&nbsp;        super(serverUrl, port);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void handleMessage(SocketMessage message) {
+<b class="nc">&nbsp;        switch (message.getType()) {</b>
+<b class="nc">&nbsp;            case PING -&gt; send(new PongMessage());</b>
+&nbsp;            case PRESENCE -&gt; {
+<b class="nc">&nbsp;                PresenceMessage presenceMessage = (PresenceMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handlePresenceMessage(presenceMessage.getPlayers(), presenceMessage.getMaxPlayers());</b>
+&nbsp;            }
+&nbsp;            case DISCONNECTION -&gt; {
+<b class="nc">&nbsp;                DisconnectionMessage disconnectionMessage = (DisconnectionMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleDisconnectionMessage(disconnectionMessage.getPlayerName());</b>
+&nbsp;            }
+&nbsp;            case GAME_STARTED -&gt; {
+<b class="nc">&nbsp;                GameStartedMessage gameStartedMessage = (GameStartedMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleGameStart(gameStartedMessage);</b>
+&nbsp;            }
+&nbsp;            case CARD_PLACEMENT_ACCEPTED -&gt; {
+<b class="nc">&nbsp;                CardPlacementAcceptedMessage cardPlacementAcceptedMessage = (CardPlacementAcceptedMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleCardPlacementAccepted(cardPlacementAcceptedMessage.getAvailablePositions(), cardPlacementAcceptedMessage.getGameItemsCollection(), cardPlacementAcceptedMessage.getPoints());</b>
+&nbsp;            }
+&nbsp;            case NEXT_TURN -&gt; {
+<b class="nc">&nbsp;                NextTurnMessage nextTurnMessage = (NextTurnMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleNextTurn(nextTurnMessage);</b>
+&nbsp;            }
+&nbsp;            case BOARD_UPDATE -&gt; {
+<b class="nc">&nbsp;                BoardUpdateMessage boardUpdateMessage = (BoardUpdateMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleScoresUpdate(boardUpdateMessage.getScores());</b>
+&nbsp;            }
+&nbsp;            case GAME_ENDED -&gt; {
+<b class="nc">&nbsp;                GameEndedMessage gameEndedMessage = (GameEndedMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleGameEnded(gameEndedMessage);</b>
+&nbsp;            }
+&nbsp;            case DRAWABLE_CARDS_UPDATE -&gt; {
+<b class="nc">&nbsp;                DrawableCardsUpdateMessage drawableCardsUpdateMessage = (DrawableCardsUpdateMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().updateDrawableCards(drawableCardsUpdateMessage);</b>
+&nbsp;            }
+&nbsp;            case ERROR -&gt; {
+<b class="nc">&nbsp;                handleErrorMessage((ErrorMessage) message);</b>
+&nbsp;            }
+&nbsp;            case LAST_ROUND -&gt; {
+<b class="nc">&nbsp;                LastRoundMessage lastRoundMessage = (LastRoundMessage) message;</b>
+<b class="nc">&nbsp;                Store.getController().handleLastRound(lastRoundMessage);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            default -&gt; Logger.log.Error(&quot;Received message of unknown type: &quot; + message.getType());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleErrorMessage(ErrorMessage errorMessage) {
+<b class="nc">&nbsp;        switch (errorMessage.getErrorType()) {</b>
+&nbsp;            case NAME_ALREADY_TAKEN -&gt; {
+<b class="nc">&nbsp;                Store.getController().handleNameAlreadyTaken();</b>
+<b class="nc">&nbsp;                Logger.log.Warn(&quot;Name already taken: &quot; + errorMessage);</b>
+&nbsp;            }
+&nbsp;            case INVALID_PLACEMENT -&gt; {
+<b class="nc">&nbsp;                Store.getController().undoCardPlacement(errorMessage.getMessage());</b>
+<b class="nc">&nbsp;                Logger.log.Warn(&quot;Invalid placement: &quot; + errorMessage);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            default -&gt; Logger.log.Error(&quot;Received error message of unknown type: &quot; + errorMessage.getErrorType());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>

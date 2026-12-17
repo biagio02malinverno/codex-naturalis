@@ -1,0 +1,376 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameServerClientHandler</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">it.polimi.ingsw.lb03.network.server</a>
+</div>
+
+<h1>Coverage Summary for Class: GameServerClientHandler (it.polimi.ingsw.lb03.network.server)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameServerClientHandler</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/71)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameServerClientHandler$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/72)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package it.polimi.ingsw.lb03.network.server;
+&nbsp;
+&nbsp;import it.polimi.ingsw.lb03.GUI.maths.Vector2;
+&nbsp;import it.polimi.ingsw.lb03.models.Player;
+&nbsp;import it.polimi.ingsw.lb03.models.cards.playable.PlayableCard;
+&nbsp;import it.polimi.ingsw.lb03.models.exceptions.ForbiddenCardPlacementException;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.ErrorSocketMessageType;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.SocketMessageType;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toClient.*;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toGameServer.AuthMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toGameServer.DrawCardMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toGameServer.PlaceCardMessage;
+&nbsp;import it.polimi.ingsw.lb03.models.messages.toGameServer.SecretObjectiveSelectionMessage;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.net.Socket;
+&nbsp;import java.net.SocketTimeoutException;
+&nbsp;import java.time.Instant;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.concurrent.Executors;
+&nbsp;import java.util.concurrent.ScheduledExecutorService;
+&nbsp;
+&nbsp;/**
+&nbsp; * Responsible for handling client connections to the game server.
+&nbsp; * This class is responsible for reading and writing messages to and from the client.
+&nbsp; */
+&nbsp;public final class GameServerClientHandler extends SocketClientHandler {
+&nbsp;    private final GameServer gameServer;
+&nbsp;    private final Player player;
+<b class="nc">&nbsp;    private final int POINTS_TO_WIN = 20;</b>
+&nbsp;
+&nbsp;    // This creates a single-threaded executor that can schedule commands to execute periodically.
+<b class="nc">&nbsp;    private final ScheduledExecutorService pingSender = Executors.newSingleThreadScheduledExecutor();</b>
+&nbsp;
+&nbsp;    // The maximum time in milliseconds that the server waits for a PONG message from the client before considering it dead
+&nbsp;    private static final int PONG_WAIT = 5000;
+&nbsp;    // How often the server sends a PING message to the client, must be less than PONG_WAIT
+&nbsp;    // The value is set to 90% of PONG_WAIT to allow for some network latency
+&nbsp;    private static final double PING_INTERVAL = 0.9 * PONG_WAIT;
+&nbsp;
+<b class="nc">&nbsp;    private Instant lastPongReceivedTime = Instant.now();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructs a new GameServerClientHandler.
+&nbsp;     *
+&nbsp;     * @param socket     the socket connection to the client
+&nbsp;     * @param gameServer the game server instance
+&nbsp;     * @throws IOException if an I/O error occurs when creating the input and output streams
+&nbsp;     */
+&nbsp;    public GameServerClientHandler(Socket socket, GameServer gameServer) throws IOException {
+<b class="nc">&nbsp;        super(socket);</b>
+<b class="nc">&nbsp;        this.gameServer = gameServer;</b>
+<b class="nc">&nbsp;        this.player = new Player();</b>
+&nbsp;        // Timeout is used to make the read method throw a SocketTimeoutException if no data is read within the specified time
+&nbsp;        // The client connection is kept alive by sending PING messages every PING_INTERVAL milliseconds and expecting a PONG in return
+&nbsp;        // So if the timeout is reached it means the client may have not said anything for a while but may still be alive and respond to PINGs
+<b class="nc">&nbsp;        this.clientSocket.setSoTimeout(PONG_WAIT);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The main run method for the thread. It continuously reads and handles messages from the client.
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    public void run() {
+<b class="nc">&nbsp;        startPingSender();</b>
+&nbsp;
+<b class="nc">&nbsp;        while (!Thread.currentThread().isInterrupted()) {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                SocketMessage message = read();</b>
+<b class="nc">&nbsp;                if (message == null) {</b>
+&nbsp;                    break;
+&nbsp;                }
+&nbsp;
+&nbsp;                // Do not log PONG messages
+<b class="nc">&nbsp;                if (message.getType() != SocketMessageType.PONG) {</b>
+<b class="nc">&nbsp;                    gameServer.getLogger().Debug(&quot;Received message from client: &quot; + getIdentifier() + &quot; &quot; + message);</b>
+&nbsp;                }
+<b class="nc">&nbsp;                handleMessage(message);</b>
+&nbsp;
+<b class="nc">&nbsp;            } catch (SocketTimeoutException e) {</b>
+<b class="nc">&nbsp;                gameServer.getLogger().Debug(&quot;Client timed out: &quot; + getIdentifier());</b>
+<b class="nc">&nbsp;                if (!hasRespondedToPing()) {</b>
+<b class="nc">&nbsp;                    gameServer.getLogger().Warn(&quot;Client is not alive: &quot; + getIdentifier());</b>
+&nbsp;                    break;
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        this.close();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Handles the received SocketMessage from client based on its type.
+&nbsp;     *
+&nbsp;     * @param message the received SocketMessage
+&nbsp;     */
+&nbsp;    private void handleMessage(SocketMessage message) {
+<b class="nc">&nbsp;        switch (message.getType()) {</b>
+&nbsp;            case PONG:
+<b class="nc">&nbsp;                lastPongReceivedTime = Instant.now();</b>
+&nbsp;                break;
+&nbsp;            case AUTH:
+<b class="nc">&nbsp;                handleAuthMessage((AuthMessage) message);</b>
+&nbsp;                break;
+&nbsp;            case PLACE_CARD:
+<b class="nc">&nbsp;                handlePlaceCardMessage((PlaceCardMessage) message);</b>
+&nbsp;                break;
+&nbsp;            case DRAW_CARD:
+<b class="nc">&nbsp;                handleDrawCardMessage((DrawCardMessage) message);</b>
+&nbsp;                break;
+&nbsp;            case SECRET_OBJECTIVE_SELECTION:
+<b class="nc">&nbsp;                handleSecretObjectiveSelectionMessage((SecretObjectiveSelectionMessage) message);</b>
+&nbsp;                break;
+&nbsp;            default:
+<b class="nc">&nbsp;                gameServer.getLogger().Warn(&quot;Received unknown message type from client: &quot; + getIdentifier() + &quot; &quot; + message);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the player associated with this client.
+&nbsp;     *
+&nbsp;     * @return the player
+&nbsp;     */
+&nbsp;    public Player getPlayer() {
+<b class="nc">&nbsp;        return player;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void close() {
+&nbsp;        try {
+<b class="nc">&nbsp;            pingSender.shutdown();</b>
+<b class="nc">&nbsp;            clientSocket.close();</b>
+<b class="nc">&nbsp;            gameServer.getLogger().Info(&quot;Client connection closed &quot; + getIdentifier());</b>
+<b class="nc">&nbsp;            gameServer.removeClient(this);</b>
+<b class="nc">&nbsp;            Thread.currentThread().interrupt();</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            gameServer.getLogger().Error(&quot;Unable to close client socket: &quot; + getIdentifier() + &quot; &quot; + e.getMessage());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String getIdentifier() {
+<b class="nc">&nbsp;        return player.getName() != null ? player.getName() : clientSocket.getRemoteSocketAddress().toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Starts the ping sender, which sends a PING message to the client every PING_INTERVAL milliseconds.
+&nbsp;     */
+&nbsp;    private void startPingSender() {
+<b class="nc">&nbsp;        pingSender.scheduleAtFixedRate(() -&gt; {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                send(new PingMessage());</b>
+<b class="nc">&nbsp;            } catch (Exception e) {</b>
+<b class="nc">&nbsp;                gameServer.getLogger().Error(&quot;Unable to send ping to client: &quot; + getIdentifier() + &quot; &quot; + e.getMessage());</b>
+&nbsp;            }
+&nbsp;        }, 0, (int) PING_INTERVAL, java.util.concurrent.TimeUnit.MILLISECONDS);
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the client is still alive.
+&nbsp;     * A client is considered alive if it has sent a PONG within the last PING_INTERVAL milliseconds, plus a tolerance.
+&nbsp;     *
+&nbsp;     * @return true if the client is alive, false otherwise
+&nbsp;     */
+&nbsp;    public boolean hasRespondedToPing() {
+<b class="nc">&nbsp;        return Instant.now().toEpochMilli() - lastPongReceivedTime.toEpochMilli() &lt; PONG_WAIT;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleAuthMessage(AuthMessage message) {
+<b class="nc">&nbsp;        String name = message.getPlayerName();</b>
+<b class="nc">&nbsp;        if (gameServer.isNameAlreadyTaken(name)) {</b>
+<b class="nc">&nbsp;            gameServer.getLogger().Warn(&quot;Client name already taken: &quot; + name);</b>
+<b class="nc">&nbsp;            send(new ErrorMessage(ErrorSocketMessageType.NAME_ALREADY_TAKEN, &quot;Name already taken&quot;));</b>
+<b class="nc">&nbsp;            close(); // Close the connection if the name is already taken</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="nc">&nbsp;        gameServer.getLogger().Info(&quot;Client authenticated: &quot; + getIdentifier() + &quot; as &quot; + name);</b>
+<b class="nc">&nbsp;        Thread.currentThread().setName(&quot;codex-client-handler_&quot; + name);</b>
+<b class="nc">&nbsp;        player.setName(name);</b>
+&nbsp;
+&nbsp;        // Notify all clients that a new player has joined
+<b class="nc">&nbsp;        gameServer.sendPresenceUpdate();</b>
+&nbsp;
+&nbsp;        // If the client successfully authenticated and the game is full, start the game
+<b class="nc">&nbsp;        if (gameServer.isGameFull()) {</b>
+<b class="nc">&nbsp;            gameServer.getLogger().Info(&quot;Game is full, starting the game.&quot;);</b>
+<b class="nc">&nbsp;            gameServer.startGame();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handlePlaceCardMessage(PlaceCardMessage message) {
+<b class="nc">&nbsp;        gameServer.getLogger().Info(&quot;Client &quot; + getIdentifier() + &quot; placed card: &quot; + message.getCard() + &quot; at &quot; + message.getPosition());</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            player.getBoard().placeCard(message.getPosition(), message.getCard());</b>
+<b class="nc">&nbsp;            gameServer.broadcast(new BoardUpdateMessage(player.getName(), message.getCard(), message.getPosition(), gameServer.getScores(false)));</b>
+<b class="nc">&nbsp;            send(new CardPlacementAcceptedMessage(player.getBoard().getAvailablePositions().toArray(Vector2[]::new), player.getBoard().getItemsHeld(), player.getBoard().getPoints()));</b>
+&nbsp;
+&nbsp;            // Handling the start of the game where the turn change condition is the placement of the starter cards
+<b class="nc">&nbsp;            if (!gameServer.isStarted())</b>
+<b class="nc">&nbsp;                gameServer.nextTurn();</b>
+&nbsp;
+<b class="nc">&nbsp;            if (player.getBoard().getPoints() &gt;= POINTS_TO_WIN) {</b>
+<b class="nc">&nbsp;                gameServer.getLogger().Info(&quot;Player &quot; + player.getName() + &quot; has reached &quot; + POINTS_TO_WIN + &quot; points, starting the last round.&quot;);</b>
+<b class="nc">&nbsp;                gameServer.startLastRound(player.getName());</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (ForbiddenCardPlacementException e) {</b>
+<b class="nc">&nbsp;            gameServer.getLogger().Error(&quot;Unable to place card: &quot; + e.getMessage());</b>
+<b class="nc">&nbsp;            send(new ErrorMessage(ErrorSocketMessageType.INVALID_PLACEMENT, e.getMessage()));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleDrawCardMessage(DrawCardMessage message) {
+<b class="nc">&nbsp;        gameServer.getLogger().Info(&quot;Client &quot; + getIdentifier() + &quot; drew card: &quot; + message.getCardIndex());</b>
+<b class="nc">&nbsp;        ArrayList&lt;PlayableCard&gt; newDrawableCards = gameServer.getDeck().replaceDrawableCard(gameServer.getDrawableCards(), message.getCardIndex());</b>
+<b class="nc">&nbsp;        gameServer.setDrawableCards(newDrawableCards);</b>
+<b class="nc">&nbsp;        gameServer.broadcast(new DrawableCardsUpdateMessage(newDrawableCards));</b>
+<b class="nc">&nbsp;        gameServer.nextTurn();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void handleSecretObjectiveSelectionMessage(SecretObjectiveSelectionMessage message) {
+<b class="nc">&nbsp;        gameServer.getLogger().Info(&quot;Client &quot; + getIdentifier() + &quot; selected secret objective: &quot; + message.getSecretObjective());</b>
+<b class="nc">&nbsp;        player.chooseObjective(message.getSecretObjective());</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-30 16:54</div>
+</div>
+</body>
+</html>
